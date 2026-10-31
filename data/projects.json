@@ -116,9 +116,23 @@
       "icon": "assets/projects/pierce-county-cleaning-website-icon.png"
     },
     {
+      "id": "behind-the-creator",
       "repo": "Behind-The-Creator",
-      "auto": true,
-      "added": "2026-10-31"
+      "title": "Behind The Creator",
+      "kind": "Personal site · A letter",
+      "started": "2026-10-31",
+      "added": "2026-10-31",
+      "tagline": "A letter has arrived. Break the seal.",
+      "summary": "My personal site, written as a letter. Break the wax seal and the page unfolds into a painted Italian garden whose sky, sea and trees follow your own weather, dressed for every season and holiday.",
+      "details": {
+        "Medium": "Website",
+        "Status": "Live"
+      },
+      "url": "https://amarisct.github.io/Behind-The-Creator/",
+      "link_label": "Open the letter",
+      "image": "assets/projects/Behind-The-Creator.webp",
+      "image_alt": "Behind The Creator cover: a letter reading Benvenuti nel giardino di Jasleen Ahluwalia, with a JKA laurel, pulled from a wine-red envelope sealed with a JKA wax seal",
+      "icon": "assets/projects/Behind-The-Creator-icon.png"
     }
   ],
   "not_shown": [
