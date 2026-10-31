@@ -131,11 +131,11 @@
     "archived": false,
     "has_commits": true,
     "site": {
-      "title": "Behind The Creator · Jasleen Ahluwalia",
-      "description": "A letter from Jasleen Ahluwalia, founder of amaris ct.",
-      "image": "",
-      "icon": "",
-      "theme": ""
+      "title": "Behind The Creator · a letter from Jasleen Kaur Ahluwalia",
+      "description": "A letter has arrived for you. Break the seal to step into the garden.",
+      "image": "https://amarisct.github.io/Behind-The-Creator/og-card.jpg",
+      "icon": "https://amarisct.github.io/Behind-The-Creator/apple-touch-icon.png",
+      "theme": "#4a1420"
     }
   },
   "BunnyBook": {
