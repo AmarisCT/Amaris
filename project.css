@@ -1,0 +1,100 @@
+/* amaris ct · project pages (projects/*.html, made by scripts/build_projects.py).
+   Load after studio.css, which provides the room, glass, tab bar and footer. */
+
+.p-main { padding-top: clamp(34px, 7vh, 80px); }
+.p-crumbs {
+  width: min(1180px, 100%);
+  margin: 0 auto 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-size: 13px;
+  color: #2f2f2f;
+}
+.p-crumbs a { text-decoration: none; border-bottom: 1px solid #0003; padding-bottom: 1px; }
+.p-crumbs a:hover { border-color: #000; }
+.p-crumbs [aria-current] { color: var(--ink); font-weight: 600; }
+
+/* The cover, in its own window */
+.p-hero { padding: clamp(10px, 1.4vw, 16px); }
+.p-cover {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1200 / 750;
+  border-radius: calc(var(--radius) - 12px);
+  background: #1c1c1c;
+  box-shadow: 0 30px 60px -40px #000000a6, inset 0 0 0 1px #ffffff1f;
+}
+.p-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.p-cover img { view-transition-name: project-cover; }
+.p-blank { display: grid; place-items: center; color: #f4f4f2; font-size: clamp(30px, 5vw, 60px); font-weight: 300; }
+.p-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 30px 56px;
+  align-items: start;
+  padding: clamp(22px, 3.4vw, 46px) clamp(10px, 3vw, 42px) clamp(16px, 2.6vw, 34px);
+}
+.p-intro h1 {
+  margin: 14px 0 14px;
+  font-weight: 300;
+  font-size: clamp(40px, 6vw, 76px);
+  line-height: 1;
+  letter-spacing: -.04em;
+  text-shadow: 0 1px 1px #ffffffb3;
+}
+.p-tagline { margin: 0 0 16px; font-size: clamp(19px, 2vw, 23px); line-height: 1.45; font-weight: 300; color: var(--ink); }
+.p-summary { margin: 0 0 26px; font-size: 16px; line-height: 1.8; color: var(--body); max-width: 640px; }
+.p-facts { margin: 6px 0 0; }
+.p-facts div { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding: 14px 20px; border-top: 1px solid var(--hair); }
+.p-facts div:first-child { border-top: 0; }
+.p-facts dt { flex: none; font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--muted); }
+.p-facts dd { margin: 0; text-align: right; font-size: 15px; line-height: 1.5; color: var(--ink); }
+
+/* The story */
+.p-story { max-width: 780px; margin-top: 22px; }
+.p-story p { margin: 0 0 18px; font-size: 17px; line-height: 1.85; color: var(--body); }
+.p-h3 { margin: 40px 0 18px; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+.p-high { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 16px; }
+.p-high li { padding: 20px 22px 22px; border-radius: 24px; }
+.p-n { display: block; margin-bottom: 12px; font-size: 11px; letter-spacing: 2px; color: var(--muted); }
+.p-high b { display: block; font-size: 17px; font-weight: 600; color: var(--ink); }
+.p-high p { margin: 6px 0 0; font-size: 15px; line-height: 1.65; color: var(--body); }
+
+/* For client work: the local-business offer */
+.p-callout { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 22px 40px; }
+.p-callout .eyebrow { color: #d8d8d6; }
+.window.p-callout h2 { color: #f4f4f2; font-size: clamp(28px, 3.4vw, 40px); margin-top: 10px; }
+.p-callout .pills { margin: 0; }
+
+/* More projects */
+.p-more-list { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 12px; }
+.p-more-list a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  padding: 12px 16px 12px 12px;
+  border-radius: 22px;
+  text-decoration: none;
+  background: #ffffff4d;
+  border: 1px solid #ffffffb3;
+  box-shadow: inset 0 1px 0 #ffffffd9;
+  transition: background .2s ease, transform .2s ease;
+}
+.p-more-list a:hover { background: #ffffff8c; transform: translateY(-1px); }
+.p-more-list img, .p-more-list i { flex: none; width: 48px; height: 48px; border-radius: 13px; object-fit: cover; background: #1f1f1f; box-shadow: 0 6px 14px -8px #0008; }
+.p-more-list span { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.p-more-list b { font-size: 15px; font-weight: 600; color: var(--ink); }
+.p-more-list small { font-size: 12px; color: var(--muted); }
+
+@media (max-width: 860px) {
+  .p-intro { grid-template-columns: 1fr; }
+  .p-facts dd { max-width: 62%; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .p-more-list a { background: #e4e4e2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .p-more-list a { transition: none; }
+}

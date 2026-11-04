@@ -179,7 +179,7 @@ section[id], header[id] { scroll-margin-top: 24px; }
   box-shadow: 0 8px 20px -10px #0007;
   color: #fff;
 }
-.gallery svg, .g-dialog svg, .g-float svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.gallery svg, .g-float svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .g-round {
   width: 38px; height: 38px;
   border-radius: 50%;
@@ -193,6 +193,7 @@ section[id], header[id] { scroll-margin-top: 24px; }
   padding: 9px 16px;
   border-radius: 999px;
   font: 600 13px/1 var(--ui);
+  text-decoration: none;
   cursor: pointer;
 }
 .gallery button:focus-visible, .gallery a:focus-visible, .g-stage:focus-visible { outline: 2px solid #1d1d1d; outline-offset: 3px; }
@@ -377,27 +378,6 @@ section[id], header[id] { scroll-margin-top: 24px; }
 .gallery.is-grid { display: flex; flex-direction: column; }
 .gallery.is-grid .g-tools { order: -1; position: static; transform: none; flex-direction: row; width: max-content; margin: 0 0 22px; }
 
-/* Expanded project */
-.g-dialog {
-  width: min(760px, 92vw);
-  max-height: 92vh;
-  padding: 0; border: 0;
-  background: transparent;
-  overflow: visible;
-  font-family: var(--ui, Arial, sans-serif);
-}
-.g-dialog::backdrop { background: #3a3a3a73; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-.g-dialog .g-inner { height: auto; max-height: 92vh; overflow: auto; display: flex; flex-direction: column; }
-.g-dialog .g-media { position: relative; flex: none; aspect-ratio: 16 / 10; overflow: hidden; }
-.g-dialog .g-art { height: 100%; -webkit-mask-image: none; mask-image: none; }
-.g-dialog .g-info { position: relative; height: auto; padding: 26px 30px 30px; background: linear-gradient(#262626, #1b1b1b); }
-.g-dialog .g-title { font-size: 26px; }
-.g-dialog .g-tagline { -webkit-line-clamp: unset; font-size: 21px; }
-.g-dialog .g-summary { display: block; font-size: 15px; }
-.g-dialog .g-details { font-size: 13px; gap: 6px; margin-top: 4px; }
-.g-dialog .g-details dd { white-space: normal; }
-.g-dialog .g-links { display: flex; font-size: 14px; }
-.g-close { position: absolute; z-index: 5; top: 14px; right: 14px; }
 
 /* Studio soundtrack */
 .g-player { position: relative; z-index: 20; width: min(440px, 100%); margin: 16px auto 0; padding: 10px 10px 8px; border-radius: 22px; }
@@ -516,6 +496,24 @@ section[id], header[id] { scroll-margin-top: 24px; }
 .offer span { font-size: 13px; line-height: 1.6; color: var(--body); }
 .smoke .offer span { color: #d4d4d0; }
 .together-card .pill { margin-top: auto; }
+/* Websites for local businesses */
+.local-card { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 30px 44px; align-items: start; scroll-margin-top: 30px; }
+.local-copy { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.local-copy .offer { margin-bottom: 0; }
+.local-foot { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: flex-start; }
+.local-steps { list-style: none; counter-reset: step; margin: 0 0 24px; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.local-steps li { counter-increment: step; padding: 14px 16px 16px; border-radius: 18px; background: #ffffff4d; border: 1px solid #ffffffb3; box-shadow: inset 0 1px 0 #ffffffd9; }
+.local-steps li:before { content: counter(step, decimal-leading-zero); display: block; margin-bottom: 6px; font-size: 11px; letter-spacing: 2px; color: var(--muted); }
+.local-steps b { display: block; font-size: 15px; font-weight: 600; }
+.local-steps span { display: block; margin-top: 4px; font-size: 13px; line-height: 1.55; color: var(--body); }
+.local-example { display: block; overflow: hidden; border-radius: 22px; text-decoration: none; background: #1c1c1c; box-shadow: 0 30px 50px -34px #000000a6, inset 0 0 0 1px #ffffff1f; }
+.local-example img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 750; object-fit: cover; transition: transform .5s ease; }
+.local-example:hover img { transform: scale(1.025); }
+.local-example span { display: flex; flex-direction: column; gap: 5px; padding: 16px 20px 18px; color: #f4f4f2; background: linear-gradient(#262626, #1b1b1b); }
+.local-example small { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #c4c4bf; }
+.local-example b { font-size: 17px; font-weight: 600; }
+.local-example em { font-style: normal; font-size: 13px; line-height: 1.55; color: #d4d4d0; }
+.local-example i { font-style: normal; font-size: 13px; margin-top: 4px; color: #f4f4f2; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Connect ---------- */
 .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
@@ -525,6 +523,7 @@ section[id], header[id] { scroll-margin-top: 24px; }
 
 /* ---------- Small screens ---------- */
 @media (max-width: 1099px) {
+  .local-card .offer li { grid-template-columns: 1fr; gap: 4px; }
   .g-float { bottom: 84px; }
 }
 @media (max-width: 760px) {
@@ -558,9 +557,12 @@ section[id], header[id] { scroll-margin-top: 24px; }
   .story-copy h3 { font-size: 26px; }
   .together-card { padding: 24px 20px; }
   .offer li { grid-template-columns: 1fr; gap: 4px; }
+  .local-card { grid-template-columns: 1fr; }
+  .local-steps { grid-template-columns: 1fr; }
+  .local-example { order: -1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .gallery.is-live .g-card, .g-art, .g-info, .g-top, .g-dots button, .essay { transition: none !important; }
+  .gallery.is-live .g-card, .g-art, .g-info, .g-top, .g-dots button, .essay, .local-example img { transition: none !important; }
 }
 </style>
 </head>
@@ -595,26 +597,26 @@ section[id], header[id] { scroll-margin-top: 24px; }
     <div class="gallery" id="gallery">
       <ol class="g-track">
 <!-- projects:start -->
-      <li class="g-card" id="project-artificially-intelligent" data-kind="Research · Digital archive" data-icon="assets/projects/Artificially-Intelligent-icon.png" data-number="01 / 07">
-        <article class="g-inner"><div class="g-media"><img class="g-blur" src="assets/projects/Artificially-Intelligent.webp" alt="" loading="lazy" decoding="async"><img class="g-art" src="assets/projects/Artificially-Intelligent.webp" width="1200" height="750" alt="Artificially Intelligent cover: the Two Minds mark and the title in serif type above Human × Machine Learning, over a dark constellation" loading="lazy" decoding="async"></div><div class="g-info"><div class="g-head"><h3 class="g-title">Artificially Intelligent</h3><time datetime="2026-09-19">Sep 2026</time></div><p class="g-tagline">“Human × Machine Learning.”</p><p class="g-summary">An exploration of consciousness, culture, and the human–machine boundary. Research and reflection on what artificial intelligence reveals about us.</p><dl class="g-details"><div><dt>Medium</dt><dd>Research website</dd></div><div><dt>Inside</dt><dd>Theory Chamber, Museum of Human Memory, Learning Institute and more</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl><p class="g-links"><a class="g-visit" href="https://amarisct.github.io/Artificially-Intelligent/" target="_blank" rel="noopener">Visit the archive ↗</a><a class="g-code" href="https://github.com/AmarisCT/Artificially-Intelligent" target="_blank" rel="noopener">Code on GitHub ↗</a></p></div></article>
+      <li class="g-card" id="project-artificially-intelligent" data-kind="Research · Digital archive" data-icon="assets/projects/Artificially-Intelligent-icon.png" data-page="projects/artificially-intelligent.html" data-number="01 / 07">
+        <article class="g-inner"><div class="g-media"><img class="g-blur" src="assets/projects/Artificially-Intelligent.webp" alt="" loading="lazy" decoding="async"><img class="g-art" src="assets/projects/Artificially-Intelligent.webp" width="1200" height="750" alt="Artificially Intelligent cover: the Two Minds mark and the title in serif type above Human × Machine Learning, over a dark constellation" loading="lazy" decoding="async"></div><div class="g-info"><div class="g-head"><h3 class="g-title">Artificially Intelligent</h3><time datetime="2026-09-19">Sep 2026</time></div><p class="g-tagline">“Human × Machine Learning.”</p><p class="g-summary">An exploration of consciousness, culture, and the human–machine boundary. Research and reflection on what artificial intelligence reveals about us.</p><dl class="g-details"><div><dt>Medium</dt><dd>Research website</dd></div><div><dt>Inside</dt><dd>Theory Chamber, Museum of Human Memory, Learning Institute and more</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl><p class="g-links"><a class="g-visit" href="https://amarisct.github.io/Artificially-Intelligent/" target="_blank" rel="noopener">Visit the archive ↗</a><a class="g-page" href="projects/artificially-intelligent.html">About the project →</a><a class="g-code" href="https://github.com/AmarisCT/Artificially-Intelligent" target="_blank" rel="noopener">Code on GitHub ↗</a></p></div></article>
       </li>
-      <li class="g-card" id="project-behind-the-creator" data-kind="Personal site · A letter" data-icon="assets/projects/Behind-The-Creator-icon.png" data-number="02 / 07">
-        <article class="g-inner"><div class="g-media"><img class="g-blur" src="assets/projects/Behind-The-Creator.webp" alt="" loading="lazy" decoding="async"><img class="g-art" src="assets/projects/Behind-The-Creator.webp" width="1200" height="750" alt="Behind The Creator cover: a letter reading Benvenuti nel giardino di Jasleen Ahluwalia, with a JKA laurel, pulled from a wine-red envelope sealed with a JKA wax seal" loading="lazy" decoding="async"></div><div class="g-info"><div class="g-head"><h3 class="g-title">Behind The Creator</h3><time datetime="2026-10-31">Oct 2026</time></div><p class="g-tagline">“A letter has arrived. Break the seal.”</p><p class="g-summary">My personal site, written as a letter. Break the wax seal and the page unfolds into a painted Italian garden whose sky, sea and trees follow your own weather, dressed for every season and holiday.</p><dl class="g-details"><div><dt>Medium</dt><dd>Website</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl><p class="g-links"><a class="g-visit" href="https://amarisct.github.io/Behind-The-Creator/" target="_blank" rel="noopener">Open the letter ↗</a><a class="g-code" href="https://github.com/AmarisCT/Behind-The-Creator" target="_blank" rel="noopener">Code on GitHub ↗</a></p></div></article>
+      <li class="g-card" id="project-behind-the-creator" data-kind="Personal site · A letter" data-icon="assets/projects/Behind-The-Creator-icon.png" data-page="projects/behind-the-creator.html" data-number="02 / 07">
+        <article class="g-inner"><div class="g-media"><img class="g-blur" src="assets/projects/Behind-The-Creator.webp" alt="" loading="lazy" decoding="async"><img class="g-art" src="assets/projects/Behind-The-Creator.webp" width="1200" height="750" alt="Behind The Creator cover: a letter reading Benvenuti nel giardino di Jasleen Ahluwalia, with a JKA laurel, pulled from a wine-red envelope sealed with a JKA wax seal" loading="lazy" decoding="async"></div><div class="g-info"><div class="g-head"><h3 class="g-title">Behind The Creator</h3><time datetime="2026-10-31">Oct 2026</time></div><p class="g-tagline">“A letter has arrived. Break the seal.”</p><p class="g-summary">My personal site, written as a letter. Break the wax seal and the page unfolds into a painted Italian garden whose sky, sea and trees follow your own weather, dressed for every season and holiday.</p><dl class="g-details"><div><dt>Medium</dt><dd>Website</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl><p class="g-links"><a class="g-visit" href="https://amarisct.github.io/Behind-The-Creator/" target="_blank" rel="noopener">Open the letter ↗</a><a class="g-page" href="projects/behind-the-creator.html">About the project →</a><a class="g-code" href="https://github.com/AmarisCT/Behind-The-Creator" target="_blank" rel="noopener">Code on GitHub ↗</a></p></div></article>
       </li>
-      <li class="g-card" id="project-tarotparrot" data-kind="App · Tarot readings" data-icon="assets/projects/TarotParot-icon.png" data-number="03 / 07">
-        <article class="g-inner"><div class="g-media"><img class="g-blur" src="assets/projects/TarotParot-still.webp" alt="" loading="lazy" decoding="async"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/projects/TarotParot-still.webp"><img class="g-art" src="assets/projects/TarotParot.webp" width="960" height="600" alt="TarotParrot cover: the parrot perched on a glowing crystal ball above the title and A little birdie told me., over the app’s moving watercolor sky" loading="lazy" decoding="async"></picture></div><div class="g-info"><div class="g-head"><h3 class="g-title">TarotParrot</h3><time datetime="2026-10-29">Oct 2026</time></div><p class="g-tagline">“A little birdie told me.”</p><p class="g-summary">Tarot shuffled by you. Your touch, your device’s motion and the moment you ask shape every deck, and each reading opens with a direct answer to your question, told through original watercolor-and-gold cards.</p><dl class="g-details"><div><dt>Medium</dt><dd>Installable web app</dd></div><div><dt>Spreads</dt><dd>Ten, from Single Pull to Celtic Cross</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl><p class="g-links"><a class="g-visit" href="https://amarisct.github.io/TarotParot/" target="_blank" rel="noopener">Get a reading ↗</a><a class="g-code" href="https://github.com/AmarisCT/TarotParot" target="_blank" rel="noopener">Code on GitHub ↗</a></p></div></article>
+      <li class="g-card" id="project-tarotparrot" data-kind="App · Tarot readings" data-icon="assets/projects/TarotParot-icon.png" data-page="projects/tarotparrot.html" data-number="03 / 07">
+        <article class="g-inner"><div class="g-media"><img class="g-blur" src="assets/projects/TarotParot-still.webp" alt="" loading="lazy" decoding="async"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/projects/TarotParot-still.webp"><img class="g-art" src="assets/projects/TarotParot.webp" width="960" height="600" alt="TarotParrot cover: the parrot perched on a glowing crystal ball above the title and A little birdie told me., over the app’s moving watercolor sky" loading="lazy" decoding="async"></picture></div><div class="g-info"><div class="g-head"><h3 class="g-title">TarotParrot</h3><time datetime="2026-10-29">Oct 2026</time></div><p class="g-tagline">“A little birdie told me.”</p><p class="g-summary">Tarot shuffled by you. Your touch, your device’s motion and the moment you ask shape every deck, and each reading opens with a direct answer to your question, told through original watercolor-and-gold cards.</p><dl class="g-details"><div><dt>Medium</dt><dd>Installable web app</dd></div><div><dt>Spreads</dt><dd>Ten, from Single Pull to Celtic Cross</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl><p class="g-links"><a class="g-visit" href="https://amarisct.github.io/TarotParot/" target="_blank" rel="noopener">Get a reading ↗</a><a class="g-page" href="projects/tarotparrot.html">About the project →</a><a class="g-code" href="https://github.com/AmarisCT/TarotParot" target="_blank" rel="noopener">Code on GitHub ↗</a></p></div></article>
       </li>
-      <li class="g-card" id="project-dessert-spotter" data-kind="App · Local discovery" data-icon="assets/projects/dessertspotter-icon.png" data-number="04 / 07">
-        <article class="g-inner"><div class="g-media"><img class="g-blur" src="assets/projects/dessertspotter.webp" alt="" loading="lazy" decoding="async"><img class="g-art" src="assets/projects/dessertspotter.webp" width="1200" height="750" alt="Dessert Spotter cover: the ice cream cone and magnifying glass logo, the title and Crave it. Find it. Rate it., on a spotting radar with dessert names around it" loading="lazy" decoding="async"></div><div class="g-info"><div class="g-head"><h3 class="g-title">Dessert Spotter</h3><time datetime="2026-10-29">Oct 2026</time></div><p class="g-tagline">“Crave it. Find it. Rate it.”</p><p class="g-summary">Search the exact dessert you want and find the closest place that has it, with ratings, reviews, and how to get it: in person, pickup, or delivery. Starting in Washington.</p><dl class="g-details"><div><dt>Medium</dt><dd>Website and installable app</dd></div><div><dt>Where</dt><dd>Starting in Washington</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl><p class="g-links"><a class="g-visit" href="https://amarisct.github.io/dessertspotter/" target="_blank" rel="noopener">Find a dessert ↗</a><a class="g-code" href="https://github.com/AmarisCT/dessertspotter" target="_blank" rel="noopener">Code on GitHub ↗</a></p></div></article>
+      <li class="g-card" id="project-dessert-spotter" data-kind="App · Local discovery" data-icon="assets/projects/dessertspotter-icon.png" data-page="projects/dessert-spotter.html" data-number="04 / 07">
+        <article class="g-inner"><div class="g-media"><img class="g-blur" src="assets/projects/dessertspotter.webp" alt="" loading="lazy" decoding="async"><img class="g-art" src="assets/projects/dessertspotter.webp" width="1200" height="750" alt="Dessert Spotter cover: the ice cream cone and magnifying glass logo, the title and Crave it. Find it. Rate it., on a spotting radar with dessert names around it" loading="lazy" decoding="async"></div><div class="g-info"><div class="g-head"><h3 class="g-title">Dessert Spotter</h3><time datetime="2026-10-29">Oct 2026</time></div><p class="g-tagline">“Crave it. Find it. Rate it.”</p><p class="g-summary">Search the exact dessert you want and find the closest place that has it, with ratings, reviews, and how to get it: in person, pickup, or delivery. Starting in Washington.</p><dl class="g-details"><div><dt>Medium</dt><dd>Website and installable app</dd></div><div><dt>Where</dt><dd>Starting in Washington</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl><p class="g-links"><a class="g-visit" href="https://amarisct.github.io/dessertspotter/" target="_blank" rel="noopener">Find a dessert ↗</a><a class="g-page" href="projects/dessert-spotter.html">About the project →</a><a class="g-code" href="https://github.com/AmarisCT/dessertspotter" target="_blank" rel="noopener">Code on GitHub ↗</a></p></div></article>
       </li>
-      <li class="g-card" id="project-pierce-county-cleaning" data-kind="Business website · Home cleaning" data-icon="assets/projects/pierce-county-cleaning-website-icon.png" data-number="05 / 07">
-        <article class="g-inner"><div class="g-media"><img class="g-blur" src="assets/projects/pierce-county-cleaning-website.webp" alt="" loading="lazy" decoding="async"><img class="g-art" src="assets/projects/pierce-county-cleaning-website.webp" width="1200" height="750" alt="Pierce County Cleaning Services cover: the PC monogram and the title in serif capitals with Clean Spaces, Clear Minds., between arched photos of folded towels and a sunlit bed" loading="lazy" decoding="async"></div><div class="g-info"><div class="g-head"><h3 class="g-title">Pierce County Cleaning Services</h3><time datetime="2026-10-15">Oct 2026</time></div><p class="g-tagline">“Clean Spaces, Clear Minds.”</p><p class="g-summary">The website for a residential and small-business cleaning company in Tacoma, Puyallup, Lakewood, Spanaway and nearby Pierce County towns, with service and town pages, reviews, and a free quote form that emails each customer their quote.</p><dl class="g-details"><div><dt>Medium</dt><dd>Business website</dd></div><div><dt>Serves</dt><dd>Tacoma, Puyallup, Lakewood, Spanaway and nearby</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl><p class="g-links"><a class="g-visit" href="https://amarisct.github.io/pierce-county-cleaning-website/" target="_blank" rel="noopener">Visit the site ↗</a><a class="g-code" href="https://github.com/AmarisCT/pierce-county-cleaning-website" target="_blank" rel="noopener">Code on GitHub ↗</a></p></div></article>
+      <li class="g-card" id="project-pierce-county-cleaning" data-kind="Business website · Home cleaning" data-icon="assets/projects/pierce-county-cleaning-website-icon.png" data-page="projects/pierce-county-cleaning.html" data-number="05 / 07">
+        <article class="g-inner"><div class="g-media"><img class="g-blur" src="assets/projects/pierce-county-cleaning-website.webp" alt="" loading="lazy" decoding="async"><img class="g-art" src="assets/projects/pierce-county-cleaning-website.webp" width="1200" height="750" alt="Pierce County Cleaning Services cover: the PC monogram and the title in serif capitals with Clean Spaces, Clear Minds., between arched photos of folded towels and a sunlit bed" loading="lazy" decoding="async"></div><div class="g-info"><div class="g-head"><h3 class="g-title">Pierce County Cleaning Services</h3><time datetime="2026-10-15">Oct 2026</time></div><p class="g-tagline">“Clean Spaces, Clear Minds.”</p><p class="g-summary">The website for a residential and small-business cleaning company in Tacoma, Puyallup, Lakewood, Spanaway and nearby Pierce County towns, with service and town pages, reviews, and a free quote form that emails each customer their quote.</p><dl class="g-details"><div><dt>Medium</dt><dd>Business website</dd></div><div><dt>Serves</dt><dd>Tacoma, Puyallup, Lakewood, Spanaway and nearby</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl><p class="g-links"><a class="g-visit" href="https://amarisct.github.io/pierce-county-cleaning-website/" target="_blank" rel="noopener">Visit the site ↗</a><a class="g-page" href="projects/pierce-county-cleaning.html">About the project →</a><a class="g-code" href="https://github.com/AmarisCT/pierce-county-cleaning-website" target="_blank" rel="noopener">Code on GitHub ↗</a></p></div></article>
       </li>
-      <li class="g-card" id="project-creative-worlds" data-kind="Creative worlds · Explorations" data-icon="assets/projects/creative-worlds-icon.png" data-number="06 / 07">
+      <li class="g-card" id="project-creative-worlds" data-kind="Creative worlds · Explorations" data-icon="assets/projects/creative-worlds-icon.png" data-page="worlds.html" data-number="06 / 07">
         <article class="g-inner"><div class="g-media"><img class="g-blur" src="assets/projects/creative-worlds.webp" alt="" loading="lazy" decoding="async"><img class="g-art" src="assets/projects/creative-worlds.webp" width="1200" height="750" alt="Creative Worlds cover: the title Worlds worth lingering in. framed by four pinned prints in pencil, collage, print and photography" loading="lazy" decoding="async"></div><div class="g-info"><div class="g-head"><h3 class="g-title">Worlds worth lingering in</h3><time datetime="2026-10-09">Oct 2026</time></div><p class="g-tagline">“Characters, everyday rituals, and imagined spaces.”</p><p class="g-summary">A developing collection of visual stories that bring a little warmth to the digital world, explored through four visual directions.</p><dl class="g-details"><div><dt>Medium</dt><dd>Pencil, collage, print and photography</dd></div><div><dt>Status</dt><dd>In development</dd></div></dl><p class="g-links"><a class="g-visit" href="worlds.html">See the four directions →</a></p></div></article>
       </li>
-      <li class="g-card" id="project-weekly-planner" data-kind="Digital experience · Planning" data-icon="assets/projects/Weekly-Planner-icon.png" data-number="07 / 07">
-        <article class="g-inner"><div class="g-media"><img class="g-blur" src="assets/projects/Weekly-Planner.webp" alt="" loading="lazy" decoding="async"><img class="g-art" src="assets/projects/Weekly-Planner.webp" width="1200" height="750" alt="The Weekly Planner cover: a sticker-style card with washi tape, a bunny and the title over the pink illustrated desk room, with the days of the week and Friday highlighted" loading="lazy" decoding="async"></div><div class="g-info"><div class="g-head"><h3 class="g-title">The Weekly Planner</h3><time datetime="2026-09-25">Sep 2026</time></div><p class="g-tagline">“A cozy little room for planning your week.”</p><p class="g-summary">Plan your week in an illustrated room whose window shows your own sky, time of day and weather. Tick plans off with a little heart, track water, sleep and mood, flip back through past weeks, and decorate each one with stickers. Your plans stay in your own browser.</p><dl class="g-details"><div><dt>Medium</dt><dd>Web app you can add to your home screen</dd></div><div><dt>Inside</dt><dd>Weekly planner, habit tracker, stickers, a live window</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl><p class="g-links"><a class="g-visit" href="https://amarisct.github.io/Weekly-Planner/" target="_blank" rel="noopener">Open the planner ↗</a><a class="g-code" href="https://github.com/AmarisCT/Weekly-Planner" target="_blank" rel="noopener">Code on GitHub ↗</a></p></div></article>
+      <li class="g-card" id="project-weekly-planner" data-kind="Digital experience · Planning" data-icon="assets/projects/Weekly-Planner-icon.png" data-page="projects/weekly-planner.html" data-number="07 / 07">
+        <article class="g-inner"><div class="g-media"><img class="g-blur" src="assets/projects/Weekly-Planner.webp" alt="" loading="lazy" decoding="async"><img class="g-art" src="assets/projects/Weekly-Planner.webp" width="1200" height="750" alt="The Weekly Planner cover: a sticker-style card with washi tape, a bunny and the title over the pink illustrated desk room, with the days of the week and Friday highlighted" loading="lazy" decoding="async"></div><div class="g-info"><div class="g-head"><h3 class="g-title">The Weekly Planner</h3><time datetime="2026-09-25">Sep 2026</time></div><p class="g-tagline">“A cozy little room for planning your week.”</p><p class="g-summary">Plan your week in an illustrated room whose window shows your own sky, time of day and weather. Tick plans off with a little heart, track water, sleep and mood, flip back through past weeks, and decorate each one with stickers. Your plans stay in your own browser.</p><dl class="g-details"><div><dt>Medium</dt><dd>Web app you can add to your home screen</dd></div><div><dt>Inside</dt><dd>Weekly planner, habit tracker, stickers, a live window</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl><p class="g-links"><a class="g-visit" href="https://amarisct.github.io/Weekly-Planner/" target="_blank" rel="noopener">Open the planner ↗</a><a class="g-page" href="projects/weekly-planner.html">About the project →</a><a class="g-code" href="https://github.com/AmarisCT/Weekly-Planner" target="_blank" rel="noopener">Code on GitHub ↗</a></p></div></article>
       </li>
 <!-- projects:end -->
       </ol>
@@ -687,16 +689,18 @@ section[id], header[id] { scroll-margin-top: 24px; }
     </div>
 <!-- log:start -->
     <ol class="log-list">
+      <li><time datetime="2026-11-04">Nov 4, 2026</time><span class="log-tag">amaris ct</span><div><b><a href="#local">Websites for local businesses</a></b><p>The studio now makes websites for local businesses, like the one for Pierce County Cleaning Services.</p></div></li>
+      <li><time datetime="2026-11-04">Nov 4, 2026</time><span class="log-tag">amaris ct</span><div><b><a href="#work">A page for every project</a></b><p>Each project in the gallery now has its own page, with its story and what’s inside. Press Expand on any card to open it.</p></div></li>
       <li><time datetime="2026-11-04">Nov 4, 2026</time><span class="log-tag">The Weekly Planner</span><div><b><a href="https://amarisct.github.io/Weekly-Planner/" target="_blank" rel="noopener">The Weekly Planner gets a room of its own ↗</a></b><p>The planner now opens onto an illustrated room whose window shows your own sky and weather. Each week is saved on its own, plans tick off with a heart, and there are habit trackers, stickers and a little bunny icon for your home screen.</p></div></li>
       <li><time datetime="2026-10-31">Oct 31, 2026</time><span class="log-tag">Behind The Creator</span><div><b><a href="https://amarisct.github.io/Behind-The-Creator/" target="_blank" rel="noopener">New project: Behind The Creator ↗</a></b><p>A letter from Jasleen, founder of amaris ct.</p></div></li>
       <li><time datetime="2026-10-30">Oct 30, 2026</time><span class="log-tag">amaris ct</span><div><b>A new look for the studio</b><p>The whole site becomes a silver room with floating glass windows, and the gallery gets a soundtrack: a Spotify Chill Mix that changes over time.</p></div></li>
       <li><time datetime="2026-10-30">Oct 30, 2026</time><span class="log-tag">amaris ct</span><div><b><a href="#work">The gallery opens</a></b><p>Selected work becomes a gallery, and new projects now join it as soon as they’re published on GitHub.</p></div></li>
-      <li><time datetime="2026-10-29">Oct 29, 2026</time><span class="log-tag">TarotParrot</span><div><b><a href="https://amarisct.github.io/TarotParot/" target="_blank" rel="noopener">TarotParrot launches ↗</a></b><p>Tarot shuffled by you, with original watercolor cards read for your question. A little birdie told me.</p></div></li>
-      <li><time datetime="2026-10-29">Oct 29, 2026</time><span class="log-tag">Dessert Spotter</span><div><b><a href="https://amarisct.github.io/dessertspotter/" target="_blank" rel="noopener">Dessert Spotter launches ↗</a></b><p>Search the dessert you’re craving and find the closest place that has it. Starting in Washington.</p></div></li>
     </ol>
     <details class="log-earlier">
       <summary>Earlier entries</summary>
       <ol class="log-list">
+        <li><time datetime="2026-10-29">Oct 29, 2026</time><span class="log-tag">TarotParrot</span><div><b><a href="https://amarisct.github.io/TarotParot/" target="_blank" rel="noopener">TarotParrot launches ↗</a></b><p>Tarot shuffled by you, with original watercolor cards read for your question. A little birdie told me.</p></div></li>
+        <li><time datetime="2026-10-29">Oct 29, 2026</time><span class="log-tag">Dessert Spotter</span><div><b><a href="https://amarisct.github.io/dessertspotter/" target="_blank" rel="noopener">Dessert Spotter launches ↗</a></b><p>Search the dessert you’re craving and find the closest place that has it. Starting in Washington.</p></div></li>
         <li><time datetime="2026-10-28">Oct 28, 2026</time><span class="log-tag">amaris ct</span><div><b>The studio site grows</b><p>The newest essays from the archive, a newsletter sign-up, a <a href="worlds.html">Creative Worlds gallery</a>, ways to work together, and this log.</p></div></li>
         <li><time datetime="2026-10-19">Oct 19, 2026</time><span class="log-tag">Artificially Intelligent</span><div><b><a href="https://amarisct.github.io/Artificially-Intelligent/research-commons/" target="_blank" rel="noopener">The Research Commons opens ↗</a></b><p>A shared space for collections and contributions. Visitor submissions stay off until a secure service is in place.</p></div></li>
         <li><time datetime="2026-10-19">Oct 19, 2026</time><span class="log-tag">amaris ct</span><div><b>One studio, every project</b><p>amaris ct becomes the parent home of its projects, with one <a href="privacy.html">privacy policy</a> and one set of <a href="terms.html">terms</a> for all of them.</p></div></li>
@@ -751,6 +755,31 @@ section[id], header[id] { scroll-margin-top: 24px; }
       <div><p class="eyebrow">06 / Work together</p><h2>Make something with the studio.</h2></div>
     </div>
     <div class="together-grid">
+      <div class="together-card local-card glass" id="local">
+        <div class="local-copy">
+          <p class="eyebrow">Websites for local businesses</p>
+          <h3>A website made for your business</h3>
+          <p>For cleaners, salons, cafés, shops and other local businesses: a website designed around what you do and where you do it, written in plain words, and built so nearby customers can find you and get in touch.</p>
+          <ul class="offer">
+            <li><b>Your own look</b><span>Designed around your business, your photos and your voice, not a template.</span></li>
+            <li><b>Pages people search for</b><span>A page for each service and each town you serve.</span></li>
+            <li><b>Quotes and enquiries</b><span>A form that sends requests straight to you, and can email customers a copy.</span></li>
+            <li><b>Reviews and policies</b><span>Customer reviews you approve, and a privacy policy and terms for your business.</span></li>
+          </ul>
+        </div>
+        <a class="local-example" href="projects/pierce-county-cleaning.html">
+          <img src="assets/projects/pierce-county-cleaning-website.webp" width="1200" height="750" alt="Pierce County Cleaning Services cover: the PC monogram and the title in serif capitals with Clean Spaces, Clear Minds., between arched photos of folded towels and a sunlit bed" loading="lazy" decoding="async">
+          <span><small>Example</small><b>Pierce County Cleaning Services</b><em>A website for a home and small-business cleaning company in Tacoma, Puyallup, Lakewood and Spanaway, with service and town pages, reviews and a free quote form.</em><i>See the project →</i></span>
+        </a>
+        <div class="local-foot">
+          <ol class="local-steps" aria-label="How it works">
+            <li><b>Talk</b><span>What you offer, where, and who your customers are.</span></li>
+            <li><b>Review</b><span>A first version of the design, pages and words for you to check.</span></li>
+            <li><b>Launch</b><span>Your site goes live, ready to share.</span></li>
+          </ol>
+          <a class="pill pill-solid" href="https://www.linkedin.com/in/jojomojojo222/" target="_blank" rel="noopener">Ask about a website on LinkedIn <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
       <div class="together-card glass">
         <p class="eyebrow">Commissions &amp; collaborations</p>
         <h3>Work with amaris ct</h3>
@@ -871,8 +900,9 @@ section[id], header[id] { scroll-margin-top: 24px; }
     const links = [...c.querySelectorAll('.g-links a')];
     const top = make('div', { className: 'g-top' });
     const num = make('span', { className: 'g-num g-dark', textContent: c.dataset.number || '' });
-    const expand = make('button', { className: 'g-pill g-dark', type: 'button' }, `${icon.expand}<span>Expand</span>`);
-    expand.setAttribute('aria-label', `Expand ${title(c)}`);
+    const page = c.dataset.page || c.querySelector('.g-links a')?.getAttribute('href') || '#';
+    const expand = make('a', { className: 'g-pill g-dark', href: page }, `${icon.expand}<span>Expand</span>`);
+    expand.setAttribute('aria-label', `Open the page for ${title(c)}`);
     const wrap = make('div', { className: 'g-more-wrap' });
     const more = make('button', { className: 'g-round g-dark', type: 'button' }, icon.more);
     more.setAttribute('aria-label', `More for ${title(c)}`);
@@ -882,7 +912,7 @@ section[id], header[id] { scroll-margin-top: 24px; }
     links.forEach(a => menu.append(make('a', { href: a.href, target: a.target || '', rel: a.rel || '', textContent: a.textContent })));
     const copy = make('button', { type: 'button', textContent: 'Copy a link to this project' });
     copy.addEventListener('click', () => {
-      const url = `${location.origin}${location.pathname}#${c.id}`;
+      const url = new URL(page, location.href).href;
       (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
         .then(() => { copy.textContent = 'Link copied'; })
         .catch(() => { copy.textContent = url; })
@@ -896,7 +926,14 @@ section[id], header[id] { scroll-margin-top: 24px; }
       menu.hidden = !open;
       more.setAttribute('aria-expanded', String(open));
     });
-    expand.addEventListener('click', () => openDialog(c));
+    expand.addEventListener('click', () => {
+      /* Coming back returns to this card */
+      try { history.replaceState(history.state, '', `#${c.id}`); } catch (err) {}
+      /* Let the cover grow into the project page where the browser can */
+      gallery.querySelectorAll('.g-art').forEach(im => { im.style.viewTransitionName = ''; });
+      const art = c.querySelector('.g-art');
+      if (art && c.classList.contains('is-active')) art.style.viewTransitionName = 'project-cover';
+    });
     wrap.append(more, menu);
     top.append(num, expand, wrap);
     c.querySelector('.g-inner').prepend(top);
@@ -906,25 +943,6 @@ section[id], header[id] { scroll-margin-top: 24px; }
     gallery.querySelectorAll('[aria-haspopup]').forEach(b => b.setAttribute('aria-expanded', 'false'));
   }
   document.addEventListener('click', ev => { if (!ev.target.closest('.g-more-wrap')) closeMenus(); });
-
-  /* Expanded view */
-  const dialog = make('dialog', { className: 'g-dialog' });
-  const closeBtn = make('button', { className: 'g-round g-dark g-close', type: 'button' }, icon.close);
-  closeBtn.setAttribute('aria-label', 'Close');
-  closeBtn.addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', ev => { if (ev.target === dialog) dialog.close(); });
-  document.body.append(dialog);
-  function openDialog(c) {
-    const copy = c.querySelector('.g-inner').cloneNode(true);
-    copy.querySelector('.g-top')?.remove();
-    copy.querySelectorAll('[tabindex]').forEach(el => el.removeAttribute('tabindex'));
-    copy.querySelectorAll('img').forEach(im => { im.loading = 'eager'; });
-    const h = copy.querySelector('.g-title');
-    h.id = 'g-dialog-title';
-    dialog.setAttribute('aria-labelledby', h.id);
-    dialog.replaceChildren(closeBtn, copy);
-    if (dialog.showModal) dialog.showModal(); else window.open(c.querySelector('.g-links a')?.href || '#', '_self');
-  }
 
   /* Arrangement */
   let i = Math.max(0, cards.findIndex(c => `#${c.id}` === location.hash));
@@ -961,7 +979,7 @@ section[id], header[id] { scroll-margin-top: 24px; }
       make('span', { textContent: c.dataset.kind || '' }),
       make('span', { textContent: [time ? `Since ${time.textContent}` : '', c.dataset.number || ''].filter(Boolean).join(' · ') })
     );
-    const link = c.querySelector('.g-links a');
+    const link = c.querySelector('.g-links a.g-visit') || c.querySelector('.g-links a');
     barOpen.hidden = !link;
     if (link) {
       barOpen.href = link.href;

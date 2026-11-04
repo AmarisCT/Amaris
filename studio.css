@@ -254,6 +254,13 @@ main { padding: 0 var(--gutter) 40px calc(var(--gutter) + var(--tab-room)); }
   .tab svg { width: 20px; height: 20px; }
 }
 
+/* Moving between studio pages: a soft cross-fade with the tab bar held
+   still, and the gallery cover grows into its project page. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+.tabbar { view-transition-name: tabbar; }
+
 /* Visitors who ask for less transparency or motion */
 @media (prefers-reduced-transparency: reduce) {
   .window, .glass, .inset-list, .pill-light, .site-foot, .tabbar { background: #ededeb; -webkit-backdrop-filter: none; backdrop-filter: none; }

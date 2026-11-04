@@ -1,6 +1,20 @@
 [
   {
     "date": "2026-11-04",
+    "tag": "amaris ct",
+    "title": "Websites for local businesses",
+    "url": "#local",
+    "text": "The studio now makes websites for local businesses, like the one for Pierce County Cleaning Services."
+  },
+  {
+    "date": "2026-11-04",
+    "tag": "amaris ct",
+    "title": "A page for every project",
+    "url": "#work",
+    "text": "Each project in the gallery now has its own page, with its story and what’s inside. Press Expand on any card to open it."
+  },
+  {
+    "date": "2026-11-04",
     "tag": "The Weekly Planner",
     "title": "The Weekly Planner gets a room of its own",
     "url": "https://amarisct.github.io/Weekly-Planner/",

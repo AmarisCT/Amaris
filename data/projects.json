@@ -20,7 +20,37 @@
       "link_label": "Visit the archive",
       "image": "assets/projects/Artificially-Intelligent.webp",
       "image_alt": "Artificially Intelligent cover: the Two Minds mark and the title in serif type above Human × Machine Learning, over a dark constellation",
-      "icon": "assets/projects/Artificially-Intelligent-icon.png"
+      "icon": "assets/projects/Artificially-Intelligent-icon.png",
+      "story": [
+        "Artificially Intelligent is the research side of amaris ct: an independent archive of essays, interactive maps and small courses about consciousness, culture and the line between human and machine. Its question is what artificial intelligence reveals about the people who build it and live alongside it.",
+        "It opened in September 2026 with its first essay, Is Human Consciousness Connected to Artificial Intelligence?, and has grown into a set of rooms to wander through, each one a different way into the same questions."
+      ],
+      "highlights": [
+        {
+          "title": "Rooms to explore",
+          "text": "The Theory Chamber, the Museum of Human Memory, the Unanswered Archive and the Research Observatory."
+        },
+        {
+          "title": "The Research Atlas",
+          "text": "An interactive map of concepts and how the published research connects."
+        },
+        {
+          "title": "The Learning Institute",
+          "text": "Two foundational courses, the Learning Compass, a Journey Map and a Research Seminar."
+        },
+        {
+          "title": "One research index",
+          "text": "The Inquiry Engine, the Lexicon of Intelligence and Universal Research Search all draw on the same index."
+        },
+        {
+          "title": "The Intelligence Index",
+          "text": "A free search across public research, books and reference entries."
+        },
+        {
+          "title": "Essays and a newsletter",
+          "text": "Long-form essays such as We Are All Archives Now, also sent out on Substack."
+        }
+      ]
     },
     {
       "id": "tarotparrot",
@@ -40,7 +70,37 @@
       "image": "assets/projects/TarotParot.webp",
       "image_alt": "TarotParrot cover: the parrot perched on a glowing crystal ball above the title and A little birdie told me., over the app’s moving watercolor sky",
       "icon": "assets/projects/TarotParot-icon.png",
-      "image_still": "assets/projects/TarotParot-still.webp"
+      "image_still": "assets/projects/TarotParot-still.webp",
+      "story": [
+        "TarotParrot is a tarot app that installs to your home screen. Every shuffle is shaped by the person asking: the way you swirl the cards, how you move your phone, the rhythm of your typing, the phase of the moon and the moment you ask.",
+        "Each reading opens with a direct answer to your question, then reads the cards together, showing how they support, pull against or echo each other. The language stays soft and symbolic and never claims certainty about other people or the future. All 78 cards are original watercolor-and-gold art."
+      ],
+      "highlights": [
+        {
+          "title": "Ten spreads",
+          "text": "From a Single Pull and Yes or No to the Celtic Cross, plus New Moon and Full Moon spreads that appear in those phases."
+        },
+        {
+          "title": "Readings that answer",
+          "text": "It reads the topic and the kind of question, from yes-or-no to a choice between two options, and answers that first."
+        },
+        {
+          "title": "Card of the day",
+          "text": "A daily card with a streak, plus your birth card and personal year card if you add your birthday."
+        },
+        {
+          "title": "Learn the cards",
+          "text": "Browse and search every card, upright and reversed, and tap one to see it full screen."
+        },
+        {
+          "title": "A private journal",
+          "text": "Notes, tags, favorites, search and “did it come true?”, kept on your device, with backup and restore."
+        },
+        {
+          "title": "Share as an image",
+          "text": "A story-sized picture of your reading, with your question hidden unless you choose to show it."
+        }
+      ]
     },
     {
       "id": "dessert-spotter",
@@ -59,7 +119,33 @@
       "link_label": "Find a dessert",
       "image": "assets/projects/dessertspotter.webp",
       "image_alt": "Dessert Spotter cover: the ice cream cone and magnifying glass logo, the title and Crave it. Find it. Rate it., on a spotting radar with dessert names around it",
-      "icon": "assets/projects/dessertspotter-icon.png"
+      "icon": "assets/projects/dessertspotter-icon.png",
+      "story": [
+        "Dessert Spotter starts from a craving. Search the exact dessert you want, whether that’s tiramisu, mochi, ube cheesecake or gulab jamun, and it finds the closest place that has it, with ratings, reviews and the ways to get it: in person, pickup or delivery.",
+        "It’s starting in Washington, with places drawn from Seattle and Tacoma food guides, each linked to its source. It works in the browser and installs on your phone like an app."
+      ],
+      "highlights": [
+        {
+          "title": "Search by dessert",
+          "text": "Distances from a ZIP code, a Washington neighborhood, or your own location."
+        },
+        {
+          "title": "The spotting radar",
+          "text": "See what’s near at a glance, with directions and delivery links."
+        },
+        {
+          "title": "Rate it",
+          "text": "Add ratings, reviews, new spots and menu changes."
+        },
+        {
+          "title": "Look further",
+          "text": "Open the same search on Yelp, Google Maps and DoorDash."
+        },
+        {
+          "title": "Works on a weak signal",
+          "text": "Install it on your phone and it keeps working with little or no connection."
+        }
+      ]
     },
     {
       "id": "creative-worlds",
@@ -76,7 +162,9 @@
       "link_label": "See the four directions",
       "image": "assets/projects/creative-worlds.webp",
       "image_alt": "Creative Worlds cover: the title Worlds worth lingering in. framed by four pinned prints in pencil, collage, print and photography",
-      "icon": "assets/projects/creative-worlds-icon.png"
+      "icon": "assets/projects/creative-worlds-icon.png",
+      "page": "worlds.html",
+      "share_image": "assets/projects/share/creative-worlds-fb5db4ec.jpg"
     },
     {
       "id": "weekly-planner",
@@ -95,7 +183,33 @@
       "link_label": "Open the planner",
       "image": "assets/projects/Weekly-Planner.webp",
       "image_alt": "The Weekly Planner cover: a sticker-style card with washi tape, a bunny and the title over the pink illustrated desk room, with the days of the week and Friday highlighted",
-      "icon": "assets/projects/Weekly-Planner-icon.png"
+      "icon": "assets/projects/Weekly-Planner-icon.png",
+      "story": [
+        "The Weekly Planner is a cozy little room for planning your week. It opens onto an illustrated room whose window shows your own sky, time of day and weather, then turns into a planner you can make your own.",
+        "Each week is saved on its own, so you can flip back through past weeks. Plans tick off with a little heart, and everything stays in your own browser."
+      ],
+      "highlights": [
+        {
+          "title": "A live window",
+          "text": "The sky, time of day and weather where you are."
+        },
+        {
+          "title": "Week by week",
+          "text": "Plans for every day, goals for the month, and past weeks to flip back through."
+        },
+        {
+          "title": "Habit tracking",
+          "text": "Keep track of water, sleep and mood."
+        },
+        {
+          "title": "Stickers and themes",
+          "text": "Decorate each week and choose your own colors and background."
+        },
+        {
+          "title": "On your home screen",
+          "text": "Add it like an app, with a little bunny icon."
+        }
+      ]
     },
     {
       "id": "pierce-county-cleaning",
@@ -114,7 +228,34 @@
       "link_label": "Visit the site",
       "image": "assets/projects/pierce-county-cleaning-website.webp",
       "image_alt": "Pierce County Cleaning Services cover: the PC monogram and the title in serif capitals with Clean Spaces, Clear Minds., between arched photos of folded towels and a sunlit bed",
-      "icon": "assets/projects/pierce-county-cleaning-website-icon.png"
+      "icon": "assets/projects/pierce-county-cleaning-website-icon.png",
+      "client": "Want a website like this for your business?",
+      "story": [
+        "amaris ct designed and built the website for Pierce County Cleaning Services, a residential and small-business cleaning company in Tacoma, Puyallup, Lakewood, Spanaway and nearby Pierce County towns.",
+        "It’s quiet and editorial, so the work speaks first: clear services and prices, a page for every town it serves, customer reviews, and a free quote form that emails each customer their quote."
+      ],
+      "highlights": [
+        {
+          "title": "Service pages",
+          "text": "House cleaning, deep cleaning, move-out cleaning and office cleaning, each with its own page."
+        },
+        {
+          "title": "Town pages",
+          "text": "Tacoma, Puyallup, Lakewood, Spanaway, University Place and Fife."
+        },
+        {
+          "title": "A free quote form",
+          "text": "Customers ask for a quote and get a copy by email."
+        },
+        {
+          "title": "Reviews",
+          "text": "A reviews page, with approved reviews on the home page."
+        },
+        {
+          "title": "Its own policies",
+          "text": "A privacy policy and terms written for the business."
+        }
+      ]
     },
     {
       "id": "behind-the-creator",
@@ -133,7 +274,33 @@
       "link_label": "Open the letter",
       "image": "assets/projects/Behind-The-Creator.webp",
       "image_alt": "Behind The Creator cover: a letter reading Benvenuti nel giardino di Jasleen Ahluwalia, with a JKA laurel, pulled from a wine-red envelope sealed with a JKA wax seal",
-      "icon": "assets/projects/Behind-The-Creator-icon.png"
+      "icon": "assets/projects/Behind-The-Creator-icon.png",
+      "story": [
+        "Behind The Creator is Jasleen’s personal site, written as a letter. It arrives as a sealed envelope: break the wax seal, draw the letter out, and it unfolds into a painted Italian garden.",
+        "The garden follows your own weather, so its sky, sea and trees change with the day where you are, and it dresses itself for every season and holiday, right down to the postage stamp on the envelope."
+      ],
+      "highlights": [
+        {
+          "title": "Break the seal",
+          "text": "A letter that opens and unfolds as you read."
+        },
+        {
+          "title": "Your own weather",
+          "text": "Sky, sea, trees, rain and snow follow the weather where you are."
+        },
+        {
+          "title": "Every season and holiday",
+          "text": "A garden and an illustrated stamp for each one."
+        },
+        {
+          "title": "A works catalogue",
+          "text": "The amaris ct projects, gathered in the garden."
+        },
+        {
+          "title": "A pressed-flower guest book",
+          "text": "Leave a flower and a note for Jasleen."
+        }
+      ]
     }
   ],
   "not_shown": [

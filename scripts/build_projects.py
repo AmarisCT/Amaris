@@ -8,6 +8,10 @@ every 30 minutes. It can also be run by hand:
   python3 scripts/build_projects.py --fetch         also look on GitHub for new projects
   python3 scripts/build_projects.py --covers        also draw covers for new projects with no share image
 
+Each run also writes a page for every project (projects/<id>.html), a JPG
+link-preview picture for each (assets/projects/share/), the list of places on
+the 404 page, and the project pages in sitemap.xml.
+
 What counts as a new project: a public repo on the account that isn't a fork,
 isn't archived, has at least one commit, isn't already listed in
 data/projects.json ("projects" or "not_shown"), and has either a description
@@ -20,10 +24,12 @@ Files:
   data/repos.json      what GitHub reported about each public repo (written by --fetch)
   data/log.json        the studio log, newest first
   assets/projects/     pictures and icons for projects
+  projects/            one page per project (made by this script; don't edit)
 """
 
 import argparse
 import datetime as dt
+import hashlib
 import html
 import io
 import json
@@ -43,6 +49,10 @@ LOG_FILE = ROOT / "data" / "log.json"
 ASSETS = ROOT / "assets" / "projects"
 INDEX = ROOT / "index.html"
 SITEMAP = ROOT / "sitemap.xml"
+NOT_FOUND = ROOT / "404.html"
+PAGES = ROOT / "projects"
+SHARE = ASSETS / "share"
+MADE_HERE = "<!-- Made by scripts/build_projects.py from data/projects.json. Edit those, not this file. -->"
 STUDIO_URL = "https://amarisct.github.io/Amaris/"
 USER_AGENT = "amaris-ct-studio-site (+https://amarisct.github.io/Amaris/)"
 RECENT_LOG_ENTRIES = 6
@@ -313,8 +323,10 @@ def resolve(entry, repos, owner):
         url = info.get("html_url") or f"https://github.com/{owner}/{repo}"
         link_label = "See it on GitHub"
         details["Status"] = "Site coming soon"
+    pid = entry.get("id") or slug(title)
     return {
-        "id": entry.get("id") or slug(title),
+        "id": pid,
+        "repo": repo or "",
         "title": title,
         "kind": entry.get("kind") or "New project",
         "started": entry.get("started") or (info.get("created") or entry.get("added") or "")[:10],
@@ -330,6 +342,12 @@ def resolve(entry, repos, owner):
         "image_still": entry.get("image_still") or "",
         "icon": icon,
         "featured": bool(entry.get("featured")),
+        # The project's page on the studio site: made by this script unless the entry names one.
+        "page": entry.get("page") or f"projects/{pid}.html",
+        "story": entry.get("story") or [],
+        "highlights": entry.get("highlights") or [],
+        "share_image": entry.get("share_image") or "",
+        "client": entry.get("client") or "",
     }
 
 
@@ -380,6 +398,8 @@ def card_html(p, number, total):
     if p["url"]:
         arrow = " ↗" if link_attrs(p["url"]) else " →"
         links += f'<a class="g-visit" href="{e(p["url"])}"{link_attrs(p["url"])}>{e(p["link_label"])}{arrow}</a>'
+    if p["page"] != p["url"]:
+        links += f'<a class="g-page" href="{e(p["page"])}">About the project →</a>'
     if p["github"] and p["github"].rstrip("/").lower() != p["url"].rstrip("/").lower():
         links += f'<a class="g-code" href="{e(p["github"])}" target="_blank" rel="noopener">Code on GitHub ↗</a>'
     tagline = p["tagline"].strip()
@@ -388,6 +408,7 @@ def card_html(p, number, total):
     date = f'<time datetime="{e(p["started"])}">{e(month_label(p["started"]))}</time>' if p["started"] else ""
     return (
         f'      <li class="g-card" id="project-{e(p["id"])}" data-kind="{e(p["kind"])}" data-icon="{e(p["icon"] or p["image"])}"'
+        f' data-page="{e(p["page"])}"'
         f' data-number="{number:02d} / {total:02d}">\n'
         f'        <article class="g-inner">{media}<div class="g-info">'
         f'<div class="g-head"><h3 class="g-title">{e(p["title"])}</h3>{date}</div>'
@@ -423,7 +444,7 @@ def replace_between(text, name, content):
     start, end = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
     pattern = re.compile(re.escape(start) + r".*?" + re.escape(end), re.S)
     if not pattern.search(text):
-        sys.exit(f"index.html is missing the {start} … {end} markers")
+        sys.exit(f"a page is missing the {start} … {end} markers")
     return pattern.sub(lambda _: f"{start}\n{content}{end}", text, count=1)
 
 
@@ -455,15 +476,305 @@ def render(cfg, repos, log):
     page = replace_between(page, "log", log_html(log, lambda u: live_url(u, repos, owner)))
     page = update_structured_data(page, projects)
     changed = write_if_changed(INDEX, page)
-    if changed and SITEMAP.exists():
+    changed_pages = write_pages(projects)
+    if NOT_FOUND.exists():
+        lost = NOT_FOUND.read_text(encoding="utf-8")
+        write_if_changed(NOT_FOUND, replace_between(lost, "paths", not_found_list(projects)))
+    if SITEMAP.exists():
         today = dt.date.today().isoformat()
-        sitemap = re.sub(
-            r"(<loc>" + re.escape(STUDIO_URL) + r"</loc>\s*<lastmod>)[^<]*(</lastmod>)",
-            lambda m: m.group(1) + today + m.group(2),
-            SITEMAP.read_text(encoding="utf-8"),
+        sitemap = SITEMAP.read_text(encoding="utf-8")
+        if changed:
+            sitemap = re.sub(
+                r"(<loc>" + re.escape(STUDIO_URL) + r"</loc>\s*<lastmod>)[^<]*(</lastmod>)",
+                lambda m: m.group(1) + today + m.group(2),
+                sitemap,
+            )
+        write_if_changed(SITEMAP, sitemap_pages(sitemap, projects, changed_pages, today))
+    return changed or bool(changed_pages), projects
+
+
+# ---------------------------------------------------------------- project pages
+
+TABS = [  # the same tab bar as every other page, with paths from projects/
+    ("../#work", "Selected work", '<rect x="7.5" y="4" width="9" height="16" rx="2"/><path d="M4 7.5v9M20 7.5v9"/>'),
+    ("../#archive", "From the archive", '<path d="M4 5.6c2.6-1 5.4-1 8 .6 2.6-1.6 5.4-1.6 8-.6v13c-2.6-1-5.4-1-8 .6-2.6-1.6-5.4-1.6-8-.6z"/><path d="M12 6.2v13.4"/>'),
+    ("../#studio", "The studio", '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"/>'),
+    ("../#log", "Studio log", '<path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.75" cy="6.5" r=".9"/><circle cx="4.75" cy="12" r=".9"/><circle cx="4.75" cy="17.5" r=".9"/>'),
+    ("../#behind-banner", "Behind the banner", '<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="m3.5 16 5-5 4 4 2.5-2.5 5.5 5.5"/><circle cx="15.5" cy="9" r="1.4"/>'),
+    ("../#together", "Work together", '<path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>'),
+    ("../#connect", "Connect", '<path d="M5 18.5V7a2.5 2.5 0 0 1 2.5-2.5h9A2.5 2.5 0 0 1 19 7v6.5a2.5 2.5 0 0 1-2.5 2.5H9z"/>'),
+]
+
+
+def made_here(path):
+    """Pages this script wrote (so it may replace or remove them)."""
+    return path.exists() and MADE_HERE in path.read_text(encoding="utf-8")[:600]
+
+
+def from_page(path):
+    """A studio-site path as seen from a page in projects/."""
+    return path if not path or re.match(r"[a-z]+:|/|#", path) else "../" + path
+
+
+def share_picture(p):
+    """A 1200×630 JPG of the cover for link previews (LinkedIn and others
+    don't read WebP). Named after the cover's contents, so a new cover gets a
+    new picture and previews pick it up."""
+    if p["share_image"]:
+        return p["share_image"]
+    source = p["image_still"] or p["image"]
+    if not source or not (ROOT / source).exists():
+        return ""
+    digest = hashlib.sha1((ROOT / source).read_bytes()).hexdigest()[:8]
+    name = f"{p['id']}-{digest}.jpg"
+    dest = SHARE / name
+    if not dest.exists():
+        if Image is None:
+            return ""
+        try:
+            with Image.open(ROOT / source) as im:
+                im.seek(0)
+                im = im.convert("RGB")
+                w, h = im.size
+                if w / h > 1200 / 630:
+                    nw = round(h * 1200 / 630)
+                    im = im.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))
+                else:
+                    nh = round(w * 630 / 1200)
+                    im = im.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh))
+                im = im.resize((1200, 630), Image.LANCZOS)
+                SHARE.mkdir(parents=True, exist_ok=True)
+                im.save(dest, "JPEG", quality=86, optimize=True, progressive=True)
+        except Exception as exc:
+            print(f"  could not make a share picture for {p['id']}: {exc}")
+            return ""
+    for old in SHARE.glob(f"{p['id']}-*.jpg"):
+        if old.name != name and re.fullmatch(re.escape(p["id"]) + r"-[0-9a-f]{8}\.jpg", old.name):
+            old.unlink()
+    return f"assets/projects/share/{name}"
+
+
+def page_html(p, projects):
+    title, page_url = p["title"], STUDIO_URL + p["page"]
+    share = p["share"]
+    description = p["summary"] or p["tagline"] or f"{title}, a project by amaris ct."
+    image_abs = STUDIO_URL + share if share else STUDIO_URL + "og-card.jpg"
+    here = ' aria-current="true"'
+    tabs = "\n".join(
+        f'  <a class="tab" href="{href}" aria-label="{label}"{here if href == "../#work" else ""}>'
+        f'<svg viewBox="0 0 24 24" aria-hidden="true">{icon}</svg><span>{label}</span></a>'
+        for href, label, icon in TABS
+    )
+
+    if p["image"]:
+        size = picture_size(p["image"])
+        wh = f' width="{size[0]}" height="{size[1]}"' if size else ""
+        art = f'<img src="{e(from_page(p["image"]))}"{wh} alt="{e(p["image_alt"])}" fetchpriority="high">'
+        if p["image_still"]:
+            art = f'<picture><source media="(prefers-reduced-motion: reduce)" srcset="{e(from_page(p["image_still"]))}">{art}</picture>'
+        cover = f'<div class="p-cover">{art}</div>'
+    else:
+        cover = f'<div class="p-cover p-blank"><span aria-hidden="true">{e(title)}</span></div>'
+
+    pills = []
+    if p["url"]:
+        out = bool(link_attrs(p["url"]))
+        pills.append(f'<a class="pill pill-solid" href="{e(from_page(p["url"]))}"{link_attrs(p["url"])}>'
+                     f'{e(p["link_label"])}{" ↗" if out else " →"}</a>')
+    if p["github"] and p["github"].rstrip("/").lower() != p["url"].rstrip("/").lower():
+        pills.append(f'<a class="pill pill-light" href="{e(p["github"])}" target="_blank" rel="noopener">Code on GitHub ↗</a>')
+    pills.append(f'<a class="pill pill-light" href="../#project-{e(p["id"])}">Back to the gallery</a>')
+
+    facts = dict(p["details"])
+    if p["started"]:
+        facts = {"Since": month_label(p["started"]), **facts}
+    facts["Made by"] = "amaris ct"
+    facts_html = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in facts.items() if v)
+
+    tagline = (p["tagline"] or "").strip()
+    quote = f'<p class="p-tagline">“{e(tagline)}”</p>' if tagline else ""
+    summary = f'<p class="p-summary">{e(p["summary"])}</p>' if p["summary"] and p["summary"] != tagline else ""
+
+    about = ""
+    if p["story"] or p["highlights"]:
+        story = "".join(f"<p>{e(x)}</p>" for x in p["story"])
+        high = ""
+        if p["highlights"]:
+            high = '<h3 class="p-h3">What’s inside</h3><ul class="p-high">' + "".join(
+                f'<li class="glass"><span class="p-n">{k:02d}</span><b>{e(h["title"])}</b><p>{e(h["text"])}</p></li>'
+                for k, h in enumerate(p["highlights"], 1)
+            ) + "</ul>"
+        about = (
+            f'<section class="window p-about" aria-labelledby="about-title">\n'
+            f'  <p class="eyebrow">The story</p>\n  <h2 id="about-title">About {e(title)}</h2>\n'
+            f'  <div class="p-story">{story}</div>\n  {high}\n</section>\n'
         )
-        write_if_changed(SITEMAP, sitemap)
-    return changed, projects
+
+    callout = ""
+    if p["client"]:
+        callout = (
+            '<section class="window smoke p-callout" aria-labelledby="client-title">\n'
+            '  <div><p class="eyebrow">Websites for local businesses</p>\n'
+            f'  <h2 id="client-title">{e(p["client"])}</h2></div>\n'
+            '  <p class="pills"><a class="pill pill-light" href="../#local">How it works</a>'
+            '<a class="pill pill-ghost" href="https://www.linkedin.com/in/jojomojojo222/" target="_blank" rel="noopener">Message amaris ct on LinkedIn ↗</a></p>\n'
+            '</section>\n'
+        )
+
+    others = [q for q in projects if q["id"] != p["id"]]
+    more = "".join(
+        f'<li><a href="{e(from_page(q["page"]))}">'
+        + (f'<img src="{e(from_page(q["icon"]))}" width="48" height="48" alt="" loading="lazy">' if q["icon"] else '<i aria-hidden="true"></i>')
+        + f'<span><b>{e(q["title"])}</b><small>{e(q["kind"])}</small></span></a></li>'
+        for q in others
+    )
+
+    data = {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        "name": title,
+        "description": description,
+        "url": p["url"] if re.match(r"https?://", p["url"]) else page_url,
+        "mainEntityOfPage": page_url,
+        "image": image_abs,
+        "creator": {"@type": "Organization", "name": "amaris ct", "alternateName": "amaris creative tech", "url": STUDIO_URL},
+    }
+    if p["started"]:
+        data["dateCreated"] = p["started"]
+    ld = json.dumps(data, indent=2, ensure_ascii=False).replace("</", "<\\/")
+
+    return f"""<!doctype html>
+{MADE_HERE}
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)} · amaris ct</title>
+<meta name="description" content="{e(description)}">
+<link rel="canonical" href="{e(page_url)}">
+<meta name="theme-color" content="#d6d6d4">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="amaris ct">
+<meta property="og:title" content="{e(title)} · amaris ct">
+<meta property="og:description" content="{e(description)}">
+<meta property="og:url" content="{e(page_url)}">
+<meta property="og:image" content="{e(image_abs)}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(p["image_alt"] or title)}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../studio.css">
+<link rel="stylesheet" href="../project.css">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<script type="application/ld+json">
+{ld}
+</script>
+</head>
+<body>
+<div class="env" aria-hidden="true"></div>
+<nav class="tabbar glass" aria-label="Main navigation">
+  <a class="tab" href="../" aria-label="amaris ct home"><img src="../icon-192.png" width="26" height="26" alt=""><span>amaris ct</span></a>
+  <div class="tab-sep" aria-hidden="true"></div>
+{tabs}
+</nav>
+
+<main class="p-main">
+<nav class="p-crumbs" aria-label="You are here"><a href="../">amaris ct</a><span aria-hidden="true">/</span><a href="../#work">Selected work</a><span aria-hidden="true">/</span><span aria-current="page">{e(title)}</span></nav>
+
+<article class="window p-hero">
+  {cover}
+  <div class="p-intro">
+    <div>
+      <p class="eyebrow">{e(p["kind"])}</p>
+      <h1>{e(title)}</h1>
+      {quote}
+      {summary}
+      <p class="pills">{"".join(pills)}</p>
+    </div>
+    <dl class="inset-list p-facts">{facts_html}</dl>
+  </div>
+</article>
+
+{about}{callout}<section class="window p-more" aria-labelledby="more-title">
+  <p class="eyebrow">More from the studio</p>
+  <h2 id="more-title">Other projects</h2>
+  <ul class="p-more-list">{more}</ul>
+</section>
+</main>
+
+<footer class="foot-wrap">
+  <div class="site-foot glass">
+    <span>© 2026 amaris ct · amaris creative tech</span>
+    <nav aria-label="Legal"><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></nav>
+    <a href="../#work">Back to the gallery ↑</a>
+  </div>
+</footer>
+</body>
+</html>
+"""
+
+
+def not_found_list(projects):
+    """The places to continue from on the 404 page, which can be served at any
+    address, so its links start at the site root."""
+    def root_path(url):
+        if url.startswith("https://amarisct.github.io/"):
+            return url[len("https://amarisct.github.io"):]
+        if not re.match(r"[a-z]+:|/", url):
+            return "/Amaris/" + url
+        return url
+    rows = ['    <li><a href="/Amaris/"><b>The amaris ct studio</b><span>Home of every project</span></a></li>']
+    for p in projects:
+        url = root_path(p["url"] or p["page"])
+        out = ' target="_blank" rel="noopener"' if url.startswith("http") else ""
+        rows.append(f'    <li><a href="{e(url)}"{out}><b>{e(p["title"])}{" ↗" if out else ""}</b><span>{e(p["kind"])}</span></a></li>')
+    return "\n".join(rows) + "\n"
+
+
+def sitemap_pages(sitemap, projects, changed_pages, today):
+    """The project pages in sitemap.xml, between its projects markers."""
+    old = dict(re.findall(r"<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>", sitemap))
+    rows = []
+    for p in projects:
+        if not p["page"].startswith("projects/"):
+            continue
+        loc = STUDIO_URL + p["page"]
+        when = today if p["page"] in changed_pages or loc not in old else old[loc]
+        rows.append(f"  <url>\n    <loc>{e(loc)}</loc>\n    <lastmod>{when}</lastmod>\n  </url>\n")
+    block = "".join(rows)
+    start, end = "<!-- projects:start -->", "<!-- projects:end -->"
+    if start in sitemap:
+        return re.sub(re.escape(start) + r".*?" + re.escape(end), lambda _: f"{start}\n{block}  {end}", sitemap, flags=re.S)
+    return sitemap.replace("</urlset>", f"  {start}\n{block}  {end}\n</urlset>")
+
+
+def write_pages(projects):
+    """One page per project, plus their link-preview pictures. Returns the
+    pages that changed."""
+    changed, keep = set(), set()
+    PAGES.mkdir(exist_ok=True)
+    for p in projects:
+        p["share"] = share_picture(p)
+    for p in projects:
+        if not p["page"].startswith("projects/"):
+            continue
+        path = ROOT / p["page"]
+        keep.add(path.name)
+        if path.exists() and not made_here(path):
+            continue  # a hand-made page for this project: leave it alone
+        text = page_html(p, projects)
+        if not path.exists() or path.read_text(encoding="utf-8") != text:
+            path.write_text(text, encoding="utf-8")
+            changed.add(p["page"])
+    for path in PAGES.glob("*.html"):
+        if path.name not in keep and made_here(path):
+            path.unlink()  # the project left the gallery
+            changed.add(f"projects/{path.name}")
+    return changed
 
 
 # ---------------------------------------------------------------- main

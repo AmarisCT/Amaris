@@ -45,6 +45,9 @@
 .summary h2 { margin: 0 0 4px; padding: 0; border: 0; font-size: 20px; font-weight: 500; }
 .summary ul { margin: 8px 0 0; }
 .note { font-size: 13px !important; color: var(--muted) !important; }
+.copy .jump { margin-top: 26px; gap: 8px; }
+.copy .jump .pill { padding: 10px 16px; font-size: 13px; }
+.copy h2[id] { scroll-margin-top: 24px; }
 
 /* 404: places to continue */
 .copy .paths { padding: 4px 0; }
