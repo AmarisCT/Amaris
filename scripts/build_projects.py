@@ -92,12 +92,22 @@ def http_get(url, accept="*/*", token=None, limit=12_000_000):
         return resp.status, resp.geturl(), resp.headers.get("Content-Type", ""), body
 
 
-def github_repos(owner, token):
-    """All repos GitHub lists publicly for the account."""
+def github_repos(owner, token, tries=3):
+    """All repos GitHub lists publicly for the account. Retries a slow or
+    failed request a few times before giving up."""
+    import time
     repos, page = [], 1
     while True:
         url = f"https://api.github.com/users/{owner}/repos?type=owner&per_page=100&page={page}"
-        _, _, _, body = http_get(url, "application/vnd.github+json", token)
+        for attempt in range(tries):
+            try:
+                _, _, _, body = http_get(url, "application/vnd.github+json", token)
+                break
+            except (urllib.error.URLError, TimeoutError, OSError) as exc:
+                if attempt == tries - 1:
+                    raise
+                print(f"  GitHub didn't answer ({exc}); trying again")
+                time.sleep(10 * (attempt + 1))
         batch = json.loads(body)
         repos.extend(batch)
         if len(batch) < 100:
@@ -475,7 +485,13 @@ def main():
 
     if args.fetch:
         token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
-        listed = github_repos(owner, token)
+        try:
+            listed = github_repos(owner, token)
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            # A GitHub outage isn't a problem with the site: skip this check and try next time.
+            print(f"::warning::Couldn't reach GitHub to look for new projects ({exc}). Will try again on the next run.")
+            listed = None
+    if args.fetch and listed is not None:
         fresh = {}
         for r in listed:
             if r.get("private"):
