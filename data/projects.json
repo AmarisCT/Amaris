@@ -84,16 +84,17 @@
       "title": "The Weekly Planner",
       "kind": "Digital experience · Planning",
       "started": "2026-09-25",
-      "tagline": "A cozy digital space for organizing the week.",
-      "summary": "Planning and personal routines brought into an illustrated room. Plans are saved only in your own browser.",
+      "tagline": "A cozy little room for planning your week.",
+      "summary": "Plan your week in an illustrated room whose window shows your own sky, time of day and weather. Tick plans off with a little heart, track water, sleep and mood, flip back through past weeks, and decorate each one with stickers. Your plans stay in your own browser.",
       "details": {
-        "Medium": "Web app",
-        "Status": "In development"
+        "Medium": "Web app you can add to your home screen",
+        "Inside": "Weekly planner, habit tracker, stickers, a live window",
+        "Status": "Live"
       },
       "url": "https://amarisct.github.io/Weekly-Planner/",
-      "link_label": "Preview the planner",
+      "link_label": "Open the planner",
       "image": "assets/projects/Weekly-Planner.webp",
-      "image_alt": "The Weekly Planner cover: a frosted card with the title and the days of the week over the pink illustrated desk room",
+      "image_alt": "The Weekly Planner cover: a sticker-style card with washi tape, a bunny and the title over the pink illustrated desk room, with the days of the week and Friday highlighted",
       "icon": "assets/projects/Weekly-Planner-icon.png"
     },
     {
