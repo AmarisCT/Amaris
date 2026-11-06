@@ -131,7 +131,9 @@
   filter: drop-shadow(0 4px 4px #00000059) drop-shadow(0 20px 30px #00000033);
   -webkit-box-reflect: below 0 linear-gradient(#0000 64%, #ffffff42);
 }
-.hero-line { margin: 0 0 26px; font-size: 15px; letter-spacing: 1.6px; color: #1d1d1d; text-shadow: 0 1px 0 #ffffffb3; }
+.hero-line { margin: 0 0 12px; font-size: 15px; letter-spacing: 1.6px; color: #1d1d1d; text-shadow: 0 1px 0 #ffffffb3; }
+.hero-what { margin: 0 0 26px; max-width: 46ch; font-size: clamp(18px, 1.9vw, 21px); line-height: 1.45; color: #2a2a2a; text-wrap: balance; text-shadow: 0 1px 0 #ffffffb3; }
+.hero-pills { justify-content: center; margin: 0; }
 .hero-ornament {
   position: absolute;
   bottom: 34px;
@@ -430,9 +432,13 @@ section[id], header[id] { scroll-margin-top: 24px; }
 .disciplines span { font-size: 11px; color: var(--muted); }
 .disciplines b { font-weight: 500; font-size: 15px; }
 .disciplines p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--body); }
-.founder { display: flex; align-items: center; gap: 14px; margin-top: 22px; padding: 12px 18px 12px 12px; border-radius: 999px; width: fit-content; max-width: 100%; }
-.founder img { width: 40px; height: 40px; border-radius: 50%; flex: none; box-shadow: 0 1px 3px #0004; }
-.founder p { margin: 0; font-size: 14px; color: var(--body); }
+.founder { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 18px; align-items: start; margin-top: 24px; padding: 22px 24px; border-radius: 26px; }
+.founder img { width: 56px; height: 56px; border-radius: 16px; box-shadow: 0 6px 16px -8px #0009; }
+.founder p { margin: 0; font-size: 15px; line-height: 1.75; color: var(--body); }
+.founder .founder-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 8px; }
+.founder-name b { font-size: 17px; font-weight: 600; color: var(--ink); }
+.founder-name span { font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); }
+.founder .founder-links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 12px; font-size: 14px; }
 .founder a { color: var(--ink); white-space: nowrap; }
 
 /* ---------- Studio log ---------- */
@@ -548,7 +554,7 @@ section[id], header[id] { scroll-margin-top: 24px; }
   .about .lead > p { font-size: 16px; }
   .disciplines li { grid-template-columns: 26px 1fr; gap: 4px 12px; }
   .disciplines p { grid-column: 2; }
-  .founder { border-radius: 22px; width: auto; }
+  .founder { border-radius: 22px; grid-template-columns: 1fr; gap: 14px; padding: 20px; }
   .log-list li { grid-template-columns: 1fr; gap: 8px; padding: 16px 18px; }
   .log-list time { padding-top: 0; }
   .art-plate { position: relative; left: auto; bottom: auto; max-width: none; margin: -2px 0 0; border-radius: 0 0 30px 30px; }
@@ -565,6 +571,7 @@ section[id], header[id] { scroll-margin-top: 24px; }
   .gallery.is-live .g-card, .g-art, .g-info, .g-top, .g-dots button, .essay, .local-example img { transition: none !important; }
 }
 </style>
+<script src="count.js" defer></script>
 </head>
 <body>
 <div class="env" aria-hidden="true"></div>
@@ -584,7 +591,8 @@ section[id], header[id] { scroll-margin-top: 24px; }
   <p class="eyebrow">amaris creative tech</p>
   <h1 class="metal-mark"><img src="amaris-wordmark.webp" width="2172" height="724" alt="amaris ct" fetchpriority="high"><span class="sr-only"> · amaris creative tech, a creative studio exploring human × machine</span></h1>
   <p class="hero-line">Exploring Human × Machine</p>
-  <a class="pill pill-light" href="#work">Explore the studio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  <p class="hero-what">Research, apps and websites, made by Jasleen.</p>
+  <p class="pills hero-pills"><a class="pill pill-solid" href="#work">See the work <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a><a class="pill pill-light" href="#together">Work together</a></p>
   <div class="hero-ornament glass"><span>Thought / Form / Experience</span><span>amaris ct / 2026</span></div>
 </header>
 
@@ -672,12 +680,16 @@ section[id], header[id] { scroll-margin-top: 24px; }
       <p>Through research, writing, art, and digital experiences, the studio’s intent is to create spaces to question, connect, and imagine what might become possible.</p>
       <ol class="inset-list disciplines">
         <li><span>01</span><b>Research &amp; writing</b><p>Questions about cognition, identity, culture, and technology.</p></li>
-        <li><span>02</span><b>Digital experiences</b><p>Websites and interactive explorations that give ideas a form.</p></li>
+        <li><span>02</span><b>Digital experiences</b><p>Websites and interactive explorations that give ideas a form, including <a href="#local">websites for local businesses</a>.</p></li>
         <li><span>03</span><b>Creative worlds</b><p>Characters, animations, illustrated stories, and imagined worlds.</p></li>
       </ol>
       <div class="founder glass">
-        <img src="icon-192.png" width="40" height="40" alt="">
-        <p>amaris ct is an independent studio run by Jasleen. <a href="https://www.linkedin.com/in/jojomojojo222/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a></p>
+        <img src="assets/projects/Behind-The-Creator-icon.png" width="56" height="56" alt="">
+        <div>
+          <p class="founder-name"><b>Jasleen Ahluwalia</b><span>Founder of amaris ct</span></p>
+          <p>I’ve always been a builder of small worlds. I start with a question, a craving or a hunch, and keep going until it becomes something people can hold, open and come back to. I design and build every amaris ct site and app myself, from independent research on consciousness and machine intelligence to an app that finds the dessert you can’t stop thinking about, and now websites for local businesses.</p>
+          <p class="founder-links"><a href="https://amarisct.github.io/Behind-The-Creator/" target="_blank" rel="noopener">Read my letter ↗</a><a href="https://www.linkedin.com/in/jojomojojo222/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a></p>
+        </div>
       </div>
     </div>
   </section>

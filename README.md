@@ -77,6 +77,20 @@ The log in `index.html` is generated from `data/log.json` (between `<!-- log:sta
 
 - **From the archive** shows the newest essays from Artificially Intelligent's `research/published/manifest.json`. The two current essays are also written into the page so it works without scripts; refresh them occasionally.
 
+## Visit counts (off until switched on)
+
+`count.js` is loaded by every studio page, including the project pages, and does nothing until it has a GoatCounter site code. GoatCounter uses no cookies, stores nothing in the browser and doesn't keep IP addresses. Because each LinkedIn post links to a different project page, the page counts show which post brought people in.
+
+To switch it on, in one change:
+
+1. Put the site code (the part before `.goatcounter.com`) in `CODE` in `count.js`.
+2. In `privacy.html`, change the first short-version bullet to: "No amaris ct site sets advertising or tracking cookies. The studio site counts visits with GoatCounter, and Behind The Creator keeps an anonymous tally; neither uses cookies or records who you are."
+3. Add this section to `privacy.html`, before Artificially Intelligent, and add GoatCounter to "Services that help deliver the sites":
+
+   > **The studio site: visit counts.** The studio site, including its project pages, counts visits with [GoatCounter](https://www.goatcounter.com/). For each page view, GoatCounter records the page, the site you came from, your browser and operating system, your screen width, your language, and your country, worked out from your IP address. It doesn't use cookies or store anything in your browser, and it doesn't keep IP addresses. So that a reload isn't counted twice, it keeps a random ID made from your IP address and browser in memory only, for up to 8 hours. amaris ct sees only totals, such as how many people visited a page and where they came from. GoatCounter doesn't share this information with anyone else. See the [GoatCounter privacy policy](https://www.goatcounter.com/help/privacy).
+
+4. Update the privacy page's effective date and its `lastmod` in `sitemap.xml`.
+
 ## Studio soundtrack
 
 The music button in the gallery plays a Spotify **Chill Mix** playlist (`spotify:playlist:37i9dQZF1EVHGWrwldPRtj`, `PLAYLIST` in the gallery script in `index.html`). Spotify refreshes the mix on its own, so the songs rotate. Nothing loads from Spotify until a visitor presses the button. Visitors who aren't signed in to Spotify may hear 30-second previews. To change it, replace the playlist ID, and keep the Spotify note in `privacy.html` accurate.
