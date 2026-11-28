@@ -103,6 +103,55 @@
       ]
     },
     {
+      "id": "fx-boot-camp",
+      "repo": "FXBootcamp",
+      "title": "FX Boot Camp",
+      "kind": "Education · Forex trading",
+      "started": "2026-11-20",
+      "tagline": "Find your strategy. Master it.",
+      "summary": "A free, interactive forex school that takes you from knowing nothing to building your own trading technique, with sixteen courses, practice charts, calculators and a personalized plan built from how you trade.",
+      "details": {
+        "Medium": "Interactive website",
+        "Inside": "16 courses, Chart Lab, Workbench and trading tools",
+        "Status": "Live"
+      },
+      "url": "https://amarisct.github.io/FXBootcamp/",
+      "link_label": "Start the boot camp",
+      "image": "assets/projects/FXBootcamp.webp",
+      "image_alt": "FX Boot Camp cover: the candlestick logo above the title and Find your strategy. Master it., between a rising and a falling chart",
+      "icon": "assets/projects/FXBootcamp-icon.png",
+      "story": [
+        "FX Boot Camp is a free school for forex trading, built to take someone from knowing nothing to developing their own technique and understanding the market. It is dense on purpose: professional-level material, written plainly, and almost every idea comes with something to try.",
+        "New visitors start with What's your strategy: they trade ten charts on instinct, the site studies what they did, and it builds a personal course around their natural style. There is also a dedicated page and course for one trader's own strategy, TPC, with more strategies planned."
+      ],
+      "highlights": [
+        {
+          "title": "Sixteen courses",
+          "text": "From first principles through risk, psychology and building your own system."
+        },
+        {
+          "title": "What's your strategy?",
+          "text": "Trade ten charts on instinct and get a plan built around how you actually trade."
+        },
+        {
+          "title": "Chart Lab",
+          "text": "Practice on charts with a TradingView-style look and a draggable buy, wait or sell scale."
+        },
+        {
+          "title": "Tools and Workbench",
+          "text": "Position-size, expectancy and drawdown calculators plus a place to keep your own notes."
+        },
+        {
+          "title": "Strategy pages",
+          "text": "Each strategy gets its own page and course, starting with TPC: Trend, Pullback and Confirmation."
+        },
+        {
+          "title": "Five themes",
+          "text": "Soft paper, Clean blue, Warm, Dark study and Field manual, remembered between visits."
+        }
+      ]
+    },
+    {
       "id": "dessert-spotter",
       "repo": "dessertspotter",
       "title": "Dessert Spotter",
