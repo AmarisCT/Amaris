@@ -109,10 +109,10 @@
       "kind": "Education · Forex trading",
       "started": "2026-11-20",
       "tagline": "Find your strategy. Master it.",
-      "summary": "A free, interactive forex school that takes you from knowing nothing to building your own trading technique, with sixteen courses, practice charts, calculators and a personalized plan built from how you trade.",
+      "summary": "A free, interactive forex school that takes you from knowing nothing to building your own trading technique, with courses, practice charts, calculators and a personalized plan built from how you trade.",
       "details": {
         "Medium": "Interactive website",
-        "Inside": "16 courses, Chart Lab, Workbench and trading tools",
+        "Inside": "Courses added weekly, Chart Lab, Workbench and trading tools",
         "Status": "Live"
       },
       "url": "https://amarisct.github.io/FXBootcamp/",
@@ -126,8 +126,8 @@
       ],
       "highlights": [
         {
-          "title": "Sixteen courses",
-          "text": "From first principles through risk, psychology and building your own system."
+          "title": "Courses, added weekly",
+          "text": "From first principles through risk, psychology and building your own system, with new courses arriving every week."
         },
         {
           "title": "What's your strategy?",
