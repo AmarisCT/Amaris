@@ -112,7 +112,7 @@
       "summary": "A free, interactive forex school that takes you from knowing nothing to building your own trading technique, with courses, practice charts, calculators and a personalized plan built from how you trade.",
       "details": {
         "Medium": "Interactive website",
-        "Inside": "Courses added weekly, Chart Lab, Workbench and trading tools",
+        "Inside": "Courses added weekly, Chart Lab, paper trading, automatic journal and trading tools",
         "Status": "Live"
       },
       "url": "https://amarisct.github.io/FXBootcamp/",
@@ -136,6 +136,10 @@
         {
           "title": "Chart Lab",
           "text": "Practice on charts with a TradingView-style look and a draggable buy, wait or sell scale."
+        },
+        {
+          "title": "Paper trading and an automatic journal",
+          "text": "Trade a simulated market with real stops and targets, and get every trade analysed for you with a process grade and a coach report."
         },
         {
           "title": "Tools and Workbench",
