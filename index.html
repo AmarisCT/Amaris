@@ -323,6 +323,21 @@ section[id], header[id] { scroll-margin-top: 24px; }
 .gallery.is-live:not(.is-grid) .g-card:not(.is-active) .g-info,
 .gallery.is-live:not(.is-grid) .g-card:not(.is-active) .g-top { opacity: 0; pointer-events: none; }
 
+/* Smoother swiping: each card gets its own layer, the cards follow the finger
+   while dragging, and touch screens skip the costly glass blur and the
+   layout-animating cover height. */
+.gallery.is-live:not(.is-grid) .g-card { will-change: transform, opacity; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.gallery.is-live:not(.is-grid) .g-stage { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.gallery.is-dragging .g-card { transition: none !important; }
+@media (hover: none), (max-width: 760px) {
+  .gallery .g-card .g-dark { -webkit-backdrop-filter: none; backdrop-filter: none; background: #1e1e1ee6; }
+  .gallery .g-art { transition: none; }
+  .gallery.is-live:not(.is-grid) .g-card { transition: transform .45s cubic-bezier(.22, .8, .24, 1), opacity .3s ease; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery.is-live:not(.is-grid) .g-card { transition: none; }
+}
+
 /* Left toolbar */
 .g-tools {
   position: absolute; z-index: 20;
@@ -953,24 +968,35 @@ section[id], header[id] { scroll-margin-top: 24px; }
   /* Arrangement */
   let i = Math.max(0, cards.findIndex(c => `#${c.id}` === location.hash));
   const phone = matchMedia('(max-width: 760px)');
+  let cw = 400;
+  /* Pose for a card at distance o from the front (o can be fractional while dragging) */
+  const lerp = (arr, a) => {
+    const lo = Math.min(Math.floor(a), arr.length - 1), hi = Math.min(lo + 1, arr.length - 1);
+    return arr[lo] + (arr[hi] - arr[lo]) * (a - Math.floor(a));
+  };
+  function place(pos) {
+    const xs = [0, .8, 1.36, 1.8];
+    const zs = [0, phone.matches ? -200 : -300, -560, -800];
+    const rs = [0, phone.matches ? 30 : 40, 46, 50];
+    const reach = phone.matches ? 1 : 2;
+    cards.forEach((c, k) => {
+      let o = ((k - pos) % n + n) % n;
+      if (o > n / 2) o -= n;
+      const a = Math.abs(o), s = Math.sign(o);
+      c.style.transform = `translate3d(${s * cw * lerp(xs, a)}px, 0, ${lerp(zs, a)}px) rotateY(${-s * lerp(rs, a)}deg)`;
+      c.style.opacity = String(a <= reach ? 1 : Math.max(0, reach + 1 - a));
+      c.style.zIndex = String(10 - Math.round(a));
+    });
+  }
   function layout() {
     const grid = gallery.classList.contains('is-grid');
-    const cw = cards[0].offsetWidth || 400;
+    cw = cards[0].offsetWidth || 400;
+    if (grid) cards.forEach(c => { c.style.transform = c.style.opacity = c.style.zIndex = ''; });
+    else place(i);
     cards.forEach((c, k) => {
       let o = ((k - i) % n + n) % n;
       if (o > n / 2) o -= n;
-      const a = Math.abs(o), s = Math.sign(o);
-      const reach = phone.matches ? 1 : 2;
-      if (grid) {
-        c.style.transform = c.style.opacity = c.style.zIndex = '';
-      } else {
-        const x = a === 0 ? 0 : s * cw * (a === 1 ? (phone.matches ? .8 : .8) : a === 2 ? 1.36 : 1.8);
-        const z = [0, phone.matches ? -200 : -300, -560][a] ?? -800;
-        const r = a === 0 ? 0 : -s * ([0, phone.matches ? 30 : 40, 46][a] ?? 50);
-        c.style.transform = `translate3d(${x}px, 0, ${z}px) rotateY(${r}deg)`;
-        c.style.opacity = a > reach ? '0' : '1';
-        c.style.zIndex = String(10 - a);
-      }
+      const a = Math.abs(o);
       const shown = grid || a === 0;
       c.classList.toggle('is-active', a === 0);
       c.setAttribute('aria-hidden', shown ? 'false' : 'true');
@@ -1009,20 +1035,41 @@ section[id], header[id] { scroll-margin-top: 24px; }
     const keys = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: n - 1 };
     if (ev.key in keys) { ev.preventDefault(); go(keys[ev.key]); }
   });
-  let startX = null, suppressClick = false;
+  /* Swiping: the cards follow the finger, then settle on the nearest project */
+  let startX = null, startY = 0, startT = 0, dx = 0, dragging = false, raf = 0, suppressClick = false;
+  const STEP = () => cw * .8;
+  function endDrag(commit) {
+    if (startX === null) return;
+    cancelAnimationFrame(raf); raf = 0;
+    const was = dragging, speed = dx / Math.max(1, performance.now() - startT);
+    startX = null; dragging = false;
+    gallery.classList.remove('is-dragging');
+    if (!was) return;
+    suppressClick = true;
+    setTimeout(() => { suppressClick = false; }, 300);
+    let step = commit ? Math.round(-dx / STEP()) : 0;
+    if (commit && !step && (Math.abs(dx) > 45 || Math.abs(speed) > .4)) step = dx < 0 ? 1 : -1;
+    go(i + Math.max(-2, Math.min(2, step)));
+  }
   stage.addEventListener('dragstart', ev => ev.preventDefault());
-  stage.addEventListener('pointercancel', () => { startX = null; });
-  stage.addEventListener('pointerdown', ev => { startX = ev.clientX; suppressClick = false; });
-  stage.addEventListener('pointerup', ev => {
-    if (startX === null || gallery.classList.contains('is-grid')) return;
-    const dx = ev.clientX - startX;
-    startX = null;
-    if (Math.abs(dx) > 45) {
-      suppressClick = true;
-      go(dx < 0 ? i + 1 : i - 1);
-      setTimeout(() => { suppressClick = false; }, 300);
-    }
+  stage.addEventListener('pointerdown', ev => {
+    if (gallery.classList.contains('is-grid') || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+    startX = ev.clientX; startY = ev.clientY; startT = performance.now(); dx = 0; dragging = false; suppressClick = false;
   });
+  stage.addEventListener('pointermove', ev => {
+    if (startX === null) return;
+    const mx = ev.clientX - startX;
+    if (!dragging) {
+      if (Math.abs(mx) < 8 || Math.abs(ev.clientY - startY) > Math.abs(mx)) return;
+      dragging = true;
+      gallery.classList.add('is-dragging');
+      try { stage.setPointerCapture(ev.pointerId); } catch (err) {}
+    }
+    dx = mx;
+    if (!raf) raf = requestAnimationFrame(() => { raf = 0; place(i - dx / STEP()); });
+  });
+  stage.addEventListener('pointerup', () => endDrag(true));
+  stage.addEventListener('pointercancel', () => endDrag(false));
 
   function setView(grid) {
     gallery.classList.toggle('is-grid', grid);
@@ -1032,7 +1079,8 @@ section[id], header[id] { scroll-margin-top: 24px; }
   }
   viewBtn.addEventListener('click', () => setView(false));
   gridBtn.addEventListener('click', () => setView(true));
-  window.addEventListener('resize', layout);
+  let lastW = innerWidth;
+  window.addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; layout(); } });
   window.addEventListener('hashchange', () => {
     const k = cards.findIndex(c => `#${c.id}` === location.hash);
     if (k >= 0) { setView(false); go(k); }
