@@ -3,6 +3,47 @@
   "studio_repo": "Amaris",
   "projects": [
     {
+      "id": "kept",
+      "title": "Kept",
+      "kind": "App · Finance",
+      "started": "2026-12-09",
+      "added": "2026-12-09",
+      "tagline": "Know what’s due before it’s due.",
+      "summary": "A bill tracker in the making. Kept is being built to read your bank history, find every recurring bill, subscription and loan payment, and show what is safe to spend until your next payday.",
+      "details": {
+        "Medium": "Web and mobile app",
+        "Inside": "Bills found from bank history, safe to spend until payday, activity and insights",
+        "Status": "In development"
+      },
+      "url": "",
+      "link_label": "",
+      "image": "assets/projects/Kept.webp",
+      "image_alt": "Kept cover: the k icon above the title and Know what’s due before it’s due., over three phone screens showing bills due before payday, safe to spend, and recent activity, on blue",
+      "icon": "assets/projects/Kept-icon.png",
+      "story": [
+        "Kept is a bill tracker for people who want to know what is coming out of their account before it does. It is being designed to connect to your bank, spot the payments that repeat every month, and line them up against your next payday.",
+        "It is still in development: the screens are designed and the bank connection is the next piece."
+      ],
+      "highlights": [
+        {
+          "title": "Bills found for you",
+          "text": "Recurring payments picked out of your bank history, like rent, subscriptions and loans."
+        },
+        {
+          "title": "Safe to spend",
+          "text": "Your balance minus the bills due before payday."
+        },
+        {
+          "title": "A calendar of what is due",
+          "text": "Every payment by date, with the ones that change month to month marked."
+        },
+        {
+          "title": "Activity and insights",
+          "text": "Where the last 30 days went, and how much of it is fixed."
+        }
+      ]
+    },
+    {
       "id": "artificially-intelligent",
       "repo": "Artificially-Intelligent",
       "featured": true,
