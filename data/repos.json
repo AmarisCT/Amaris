@@ -457,6 +457,17 @@
     "archived": false,
     "has_commits": false
   },
+  "little-world": {
+    "name": "little-world",
+    "description": "",
+    "homepage": "",
+    "has_pages": true,
+    "created": "2026-12-11",
+    "html_url": "https://github.com/AmarisCT/little-world",
+    "fork": false,
+    "archived": false,
+    "has_commits": false
+  },
   "LoopSplitter-Phase4": {
     "name": "LoopSplitter-Phase4",
     "description": "",
