@@ -44,6 +44,51 @@
       ]
     },
     {
+      "id": "little-world",
+      "title": "little world",
+      "kind": "App · Life tracker",
+      "started": "2026-12-10",
+      "added": "2026-12-11",
+      "tagline": "A tiny world that grows with your wins.",
+      "summary": "A life tracker made for ADHD brains. Check in with your mood as weather, pick one tiny thing to do, focus with a timer, pop a fidget sheet, and watch your floating island grow as you build momentum. Your progress saves on your own device.",
+      "details": {
+        "Medium": "Web app that works on phones",
+        "Inside": "Mood weather, energy battery, one-thing spinner, focus timer, fidget sheets, brain dump, weekly progress",
+        "Status": "Live, with accounts coming"
+      },
+      "url": "https://amarisct.github.io/Amaris/littleworld/",
+      "link_label": "Open little world",
+      "image": "assets/projects/little-world.webp",
+      "image_alt": "little world cover: a floating green island with a pink house, a tree, a pond and a balloon under a sunny sky, above the title little world and A tiny world that grows with your wins.",
+      "icon": "assets/projects/little-world-icon.png",
+      "story": [
+        "little world is a life tracker built around how ADHD brains actually work. Instead of a long to-do list, it asks how the weather is in your head and gives you one tiny thing to do.",
+        "Every small step earns sparks, and sparks decorate a floating island that grows as you do. It is playful on purpose, and no day is ever wrong."
+      ],
+      "highlights": [
+        {
+          "title": "Mood as weather",
+          "text": "Check in, and your sky changes with you."
+        },
+        {
+          "title": "One thing at a time",
+          "text": "Can’t choose? Spin, and get three tiny steps."
+        },
+        {
+          "title": "Focus and fidget",
+          "text": "A 2, 5 or 15 minute timer, and pop-it sheets that change shape."
+        },
+        {
+          "title": "Brain dump",
+          "text": "Park a thought, then do it, save it for later or let it go."
+        },
+        {
+          "title": "Moving up",
+          "text": "Weekly wins and life areas you set yourself."
+        }
+      ]
+    },
+    {
       "id": "artificially-intelligent",
       "repo": "Artificially-Intelligent",
       "featured": true,
