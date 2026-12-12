@@ -50,10 +50,10 @@
       "started": "2026-12-10",
       "added": "2026-12-11",
       "tagline": "A tiny world that grows with your wins.",
-      "summary": "A life tracker made for ADHD brains. Check in with your mood as weather, pick one tiny thing to do, focus with a timer, pop a fidget sheet, and watch your floating island grow as you build momentum. Your progress saves on your own device.",
+      "summary": "A life tracker made for ADHD brains. Check in with your mood as weather, pick one tiny thing to do, focus with a timer, play in the fidget corner, and watch your floating island grow with Pip the cat and Biscuit the dog. Your progress saves on your own device.",
       "details": {
         "Medium": "Web app that works on phones",
-        "Inside": "Mood weather, energy battery, one-thing spinner, focus timer, fidget sheets, brain dump, weekly progress",
+        "Inside": "Mood weather, energy battery, one-thing spinner, focus timer, 10 fidgets, brain dump, weekly progress, Pip and Biscuit",
         "Status": "Live, with accounts coming"
       },
       "url": "https://amarisct.github.io/little-world/",
@@ -76,7 +76,7 @@
         },
         {
           "title": "Focus and fidget",
-          "text": "A 2, 5 or 15 minute timer, and pop-it sheets that change shape."
+          "text": "A 2, 5 or 15 minute timer, plus a fidget corner with bubble wrap, a spinner, slime and more."
         },
         {
           "title": "Brain dump",
