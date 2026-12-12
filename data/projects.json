@@ -440,6 +440,11 @@
           "text": "Leave a flower and a note for Jasleen."
         }
       ]
+    },
+    {
+      "repo": "little-world",
+      "auto": true,
+      "added": "2026-12-12"
     }
   ],
   "not_shown": [

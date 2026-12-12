@@ -466,7 +466,14 @@
     "html_url": "https://github.com/AmarisCT/little-world",
     "fork": false,
     "archived": false,
-    "has_commits": false
+    "has_commits": true,
+    "site": {
+      "title": "little world · an ADHD-friendly life tracker by amaris ct",
+      "description": "Track your mood, tiny wins and progress in a little floating world. Made for ADHD brains. By amaris ct.",
+      "image": "",
+      "icon": "",
+      "theme": "#F4F0FF"
+    }
   },
   "LoopSplitter-Phase4": {
     "name": "LoopSplitter-Phase4",
