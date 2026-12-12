@@ -50,10 +50,10 @@
       "started": "2026-12-10",
       "added": "2026-12-11",
       "tagline": "A tiny world that grows with your wins.",
-      "summary": "A life tracker made for ADHD brains. Check in with your mood as weather, pick one tiny thing to do, focus with a timer, play in the fidget corner, and watch your floating island grow with Pip the cat and Biscuit the dog. Your progress saves on your own device.",
+      "summary": "A life tracker made for ADHD brains. Check in with your mood as weather, pick one tiny thing to do, focus with a timer, play in the fidget corner, and watch your floating island grow with Pip the cat and Biscuit the dog. Track your goal, your routines and your mood calendar, and install it on your phone like an app. Your progress saves on your own device.",
       "details": {
         "Medium": "Web app that works on phones",
-        "Inside": "Mood weather, energy battery, one-thing spinner, focus timer, 13 fidgets, brain dump, weekly progress, Pip and Biscuit",
+        "Inside": "Mood weather and calendar, goal page, routines, gentle reminders, focus timer, 13 fidgets, brain dump, weekly progress, island and pets",
         "Status": "Live, with accounts coming"
       },
       "url": "https://amarisct.github.io/little-world/",
@@ -85,6 +85,14 @@
         {
           "title": "Moving up",
           "text": "Weekly wins and life areas you set yourself."
+        },
+        {
+          "title": "My goal",
+          "text": "A countdown to the big day, what it pays, and a line that shows your climb."
+        },
+        {
+          "title": "Install it",
+          "text": "Add it to your home screen so it opens full screen like an app."
         }
       ]
     },
