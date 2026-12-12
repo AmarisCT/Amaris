@@ -471,7 +471,7 @@
       "title": "little world · an ADHD-friendly life tracker by amaris ct",
       "description": "Track your mood, tiny wins and progress in a little floating world. Made for ADHD brains. By amaris ct.",
       "image": "",
-      "icon": "",
+      "icon": "https://amarisct.github.io/little-world/apple-touch-icon.png",
       "theme": "#F4F0FF"
     }
   },
