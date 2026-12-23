@@ -1,0 +1,49 @@
+{
+ "kept": {
+  "claim": "I design around real money problems.",
+  "text": "A bill tracker in development, meant to find recurring bills and show what is safe to spend until payday. The screens are designed; the bank connection is next."
+ },
+ "little-world": {
+  "claim": "I design for how people actually think.",
+  "text": "A life tracker for ADHD brains: mood shown as weather, one tiny thing at a time, a focus timer and a floating island that grows with your wins."
+ },
+ "artificially-intelligent": {
+  "claim": "I turn big questions into places you can explore."
+ },
+ "tarotparrot": {
+  "claim": "I finish things with many moving parts.",
+  "text": "An installable tarot app with ten spreads, a 78-card deck, a private journal and shareable readings."
+ },
+ "fx-boot-camp": {
+  "claim": "I can teach a hard subject."
+ },
+ "dessert-spotter": {
+  "claim": "I turn a craving into a search."
+ },
+ "creative-worlds": {
+  "claim": "I'm developing a visual voice."
+ },
+ "weekly-planner": {
+  "claim": "I make everyday tools feel like somewhere to be."
+ },
+ "pierce-county-cleaning": {
+  "claim": "I build for real businesses.",
+  "text": "A website for my own cleaning business, with service and town pages and a quote form that emails each customer their quote."
+ },
+ "behind-the-creator": {
+  "claim": "I can tell a story with a web page."
+ },
+ "Margin": {
+  "claim": "I build tools that show their sources.",
+  "text": "A study guide where each drafted card sits beside the sentence it came from, and nothing enters the library until you approve it. The public demo uses made-up sample notes."
+ },
+ "extra": [
+  {
+   "repo": "Margin",
+   "title": "Margin",
+   "added": "2026-12-23",
+   "url": "https://amarisct.github.io/Margin/",
+   "image": "assets/projects/Margin.webp"
+  }
+ ]
+}
