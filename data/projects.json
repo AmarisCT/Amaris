@@ -453,6 +453,11 @@
       "repo": "little-world",
       "auto": true,
       "added": "2026-12-12"
+    },
+    {
+      "repo": "Margin",
+      "auto": true,
+      "added": "2026-12-24"
     }
   ],
   "not_shown": [
